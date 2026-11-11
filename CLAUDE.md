@@ -22,16 +22,27 @@ These rules apply to every session and every subagent, on every task.
 - This repo is public. Secrets never go in tracked files, including docs,
   examples and scripts.
 - Pushes use HTTPS. If authentication fails, stop and ask. Do not switch to
-  SSH, read tokens from disk, or borrow another tool's login.
+  SSH, read tokens from disk, or borrow another tool's login, unless the owner
+  chooses that at the time.
 - If the owner refused a command once, do not run it later without a new yes.
 - Do not print secret values; compare programmatically and print booleans.
 - Do not POST to live endpoints, send mail, or call third-party APIs with the
-  owner's login unless asked.
+  owner's login unless asked. Before running anything that can send mail or
+  change external state, including the local dev server and tests, check which
+  credentials it will use. Never test a credential.
+- If a fix needs a secret written to a scratch file, tell the owner first,
+  delete it when done, and confirm the deletion.
+- Details of a leak or an unfixed weakness are published after the fix.
 
 ## Authorisation
 
-- `main` deploys production. Pushes to `main`, merges, force-pushes, history
-  rewrites, deploys and deletions need the owner's explicit go at the time.
+- `main` deploys production. Every push, merge, force-push, history rewrite,
+  deploy and deletion needs the owner's explicit go at the time, with each
+  step itemised.
+- "Fixed", "removed" and "closed" are only for end states you have verified.
+- Never advise discarding the owner's uncommitted work without reading it.
+- Do not edit permission settings unless asked. Do not do another project's
+  work from this folder.
 - Before launching subagents, present the plan (tasks, models, isolation,
   output location) and wait for a go.
 - Review agents stay inside this project and `~/.claude/projects/<this project>/`.
@@ -44,3 +55,5 @@ These rules apply to every session and every subagent, on every task.
   line; do not wrap them.
 - `npm run build` overwrites `.next`: stop the dev server before building.
 - Run tests with `PW_TEST_HTML_REPORT_OPEN=never npx playwright test --reporter=line`.
+- Never `npm audit fix --force`. No unpinned `npx`. Do not adopt a package
+  version published the same day.

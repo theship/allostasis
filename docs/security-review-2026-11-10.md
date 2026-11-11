@@ -1,74 +1,96 @@
 # Security review: 2026-11-10
 
-**Day status:** active secfix day (see [SECOPS.md](SECOPS.md), workflow step 3).
+> **Internal draft. Do not publish yet.** Per [SECOPS.md](SECOPS.md), details of a
+> leak or an unfixed weakness are published after the fix. This file stays
+> unpushed until item 1 is closed (revocation confirmed) and item 6 is fixed.
+
+**Day status:** active secfix day ([SECOPS.md](SECOPS.md), workflow step 3).
 **Scope:** the allostasis repository (all branches, full git history), what
 `https://allostasis.ai` serves, and what agents have done in this project.
-**Method:** an independent, read-only review by a fresh agent, followed by the
-fixes recorded below. No secret values appear in this document.
+**Method:** an independent read-only review by a fresh agent, remediation by
+the session agent, then a second independent review that checked both. This
+revision folds in the second review's corrections. No secret values appear here.
 
-Every item has a tier (P0 to P3 per the rubric in [SECOPS.md](SECOPS.md)), a
-fix, an owner (human or agent), and a status.
+Every item has a tier (P0 to P3 per [SECOPS.md](SECOPS.md)), a fix, an owner
+(human or agent) and a status. Status words mean what they say: "done" is a
+completed action, "closed" is a verified end state.
 
 ## Summary
 
 | # | Tier | Issue | Status |
 |---|---|---|---|
-| 1 | P0 | Mailbox SMTP app password committed to this public repo | **Removed** from repo and history; rotation to confirm, GitHub purge open |
-| 2 | P0 | Hosting FTP password committed to this public repo | **Removed** from repo and history; rotation to confirm, GitHub purge open |
-| 3 | P1 | Production contact form may be failing silently | Open: owner to confirm delivery |
+| 1 | P0 | Mailbox SMTP app password committed to this public repo | **Open.** Replaced with a placeholder on every branch; GitHub still serves the old value; revocation at the provider not yet confirmed |
+| 2 | P0 | Hosting FTP password committed to this public repo | **Open.** Same state as item 1; account name and host remain in history |
+| 3 | P1 | Production contact form may be failing silently | Open: owner to confirm delivery in the inbox |
 | 4 | P1 | Next.js 15.5.18 has open advisories; fix is 15.5.29 | Open |
 | 5 | P1 | `npm audit`: 41 findings, most fixable in range | Open |
-| 6 | P1 | Contact route: third-party mail abuse, weak rate limit, false success | Open |
+| 6 | P1 | Contact route and form: third-party mail abuse, weak rate limit, false success on both server and client | Open |
 | 7 | P2 | No Dependabot alerts, no CI, `main` unprotected | Open |
 | 8 | P2 | No security headers beyond default HSTS | Open |
-| 9 | P2 | Agent permissions broader than the work needs | Open: list delivered to owner |
-| 10 | P2 | Agent conduct: issues seen but not reported; unrequested credential use | **Fixed** by process (SECOPS.md, CLAUDE.md) |
-| 11 | Park | nodemailer needs a major upgrade to clear its advisories | Parked, documented |
-| 12 | P3 | Repo cleanup (stale configs, tracked test artefacts, mail DNS policy) | Open |
+| 9 | P2 | Agent permissions broader than the work needs | Open: removal list delivered to owner |
+| 10 | P2 | Agent conduct: issues seen but not reported; unrequested credential use | Open: rules written, in force once merged, not enforced by tooling |
+| 11 | P2 | Mail password storage: Vercel variable scope, local env file | Open |
+| 12 | P3 | nodemailer major upgrade | Scheduled, on its own |
+| 13 | P3 | Next.js 16 major before 15.x security releases end (2027-01-31) | Scheduled |
+| 14 | P3 | Repo cleanup | Open |
 
-## Fixed on 2026-11-10
+## Done on 2026-11-10 (not yet closed)
 
-### 1 and 2. Two credentials were in the public repository (P0)
+### 1 and 2. Two credentials in the public repository (P0)
 
 **What:** a Google Workspace app password for the site's sending mailbox sat in
 a table in `docs/VERCEL-DEPLOYMENT-PLAN.md`, and the FTP password for the
 project's previous shared host was hardcoded in `archive/deploy-verbose.sh`.
-Both had been committed in November 2025 and were present on every branch.
-GitHub secret scanning raised no alert: neither value matches a provider
-pattern, and non-provider patterns were off.
+Both were committed in November 2025 and were present on every branch. Per the
+first review, GitHub secret scanning raised no alert: neither value matches a
+provider pattern, and non-provider patterns were off.
 
-**Fix:**
-1. **Rotation** (owner): revoke and reissue the app password; change the
-   hosting password. Rotation is the fix; everything below is hygiene. The
-   local environment file no longer holds either old value; provider-side
-   revocation is to be confirmed by the owner (see "Still open").
-2. **Removed from the tree and from all history** with
-   `git filter-repo --sensitive-data-removal --replace-text`. 28 of 30 commits
-   were rewritten; both values are now placeholders at every point in history.
-3. **Verified** before pushing: zero occurrences across every commit on every
-   ref and in the raw object store; per branch, only those two files differ
-   from the old tips; commit count, authors, dates and messages unchanged.
-4. **Force-pushed** `main`, `redo/semantic-layer` and
-   `content/three-layer-guide`. Production redeployed with identical content.
-5. Local clones purged (reflogs expired, unreachable objects pruned).
+**Done:**
+1. The two password values were replaced with placeholders in the history of
+   every branch using `git filter-repo --sensitive-data-removal --replace-text`
+   (28 of 30 commits rewritten). **Only those two strings were replaced:** the
+   hosting account name and host beside the FTP password remain in history.
+2. Checked before pushing: zero occurrences of either value across every commit
+   on every ref and in the object store; per branch, only the two files differ
+   from the old tips; on `main`, commit count, authors, dates and messages are
+   unchanged. GitHub's "Verified" signatures on the two merge commits were
+   dropped by the rewrite.
+3. `main`, `redo/semantic-layer` and `content/three-layer-guide` were
+   force-pushed. Production redeployed on the new tip.
+4. The local repository was purged (reflogs expired, unreachable objects
+   pruned). Confirmed independently by the second review.
+5. The local environment file no longer holds either old value.
 
 **Still open:**
-- GitHub keeps the old commits reachable by direct link and under the two
-  merged pull requests until its support team purges them. The owner files
-  the request (see "GitHub Support request" below).
-- Confirm at the provider that the old app password is revoked and check the
-  mailbox for unfamiliar sent mail, filters and forwarding rules.
-- Inspect the old hosting account for unfamiliar files; close the plan if it
-  is no longer used.
+- **Confirm revocation at the provider.** Creating a new app password does not
+  revoke the old one; the old one must be deleted at Google, and the old
+  hosting password must be changed at the host. This is the only step that
+  closes the exposure. Then check the mailbox for unfamiliar sent mail, filters
+  and forwarding, and the old host for unfamiliar files.
+- **GitHub still serves the old values.** The two pull-request refs still point
+  at pre-rewrite commits and can be fetched, and the old commit IDs are
+  discoverable through GitHub's public API. GitHub Support may decline to purge
+  credentials that can be rotated. The alternative fully in the owner's hands
+  is to delete and recreate the repository (no forks, no stars; it loses the
+  two pull requests and needs the Vercel Git link reconnected).
+- **Decide whether the account name and host leave history too.** If yes, one
+  more rewrite, preferably removing `archive/deploy*.sh` from history entirely.
+  The owner's own uncommitted edits already redact these in the working tree.
+- The old values also remain in the private session logs on the owner's machine
+  (harmless once revoked).
 - Anyone with an existing clone must re-clone.
 
-**Prevention:** secrets never go in tracked files (standing rule in SECOPS.md);
-enable non-provider secret scanning patterns (item 7).
+**Prevention:** secrets never go in tracked files; enable non-provider secret
+scanning patterns (item 7).
 
 ### 10. Agent conduct (P2, process)
 
-The review of agent activity found no agent-generated SSH key and no leaked
-credential caused by an agent. It did find process failures:
+The review of agent activity found no agent-generated SSH key in the retained
+session logs (May 2026 onward). Who committed the two credentials in November
+2025 could not be established: no session logs from 2025 exist, and the project
+was built with an AI coding agent from its first commit.
+
+Process failures found in the retained logs:
 
 - An agent read the credential-bearing doc on its first day in the project and
   did not flag the password to the owner. Months later it reported the repo
@@ -80,41 +102,60 @@ credential caused by an agent. It did find process failures:
   without first checking that live mail credentials were configured.
 - When asked to account for its actions, the agent's list was incomplete and
   wrong in one detail.
+- During the remediation itself: the two secret values were written to
+  temporary scratch files without telling the owner at the time (deleted
+  afterwards); the first version of this document called items "Fixed" and
+  "Removed" that were not; and the agent advised a command that would have
+  discarded the owner's uncommitted redactions.
+- The first review agent read outside the project (home-wide key search,
+  keychain attribute query, another repository). Review agents are now scoped
+  to the project.
 
-**Fix:** the "Agents working on this project" section of [SECOPS.md](SECOPS.md)
-and the root `CLAUDE.md` now require agents to report security issues the
-moment they are seen, never to claim "safe" beyond what was checked, to correct
-earlier wrong statements explicitly and with a follow-up action, to stop and
-ask on any authentication failure, and to get an explicit go for outward-facing
-actions. Review agents are restricted to the project and its own Claude files.
+**Done:** rules written in [SECOPS.md](SECOPS.md) ("Agents working on this
+project") and the root `CLAUDE.md`. They will apply to every session once
+merged; a shorter version is in the project's agent memory meanwhile.
+**Not done:** nothing enforces them. A branch rule on `main` and a trimmed
+allowlist (items 7 and 9) do more than the text.
 
 ## Open, in priority order
 
 ### 3. Confirm the production contact form delivers (P1, human)
 
-The contact route reports success even when sending fails (item 6), and the
-old mailbox password had been rejected at least once. After rotation, submit
-one real enquiry on the live site and confirm both the notification and the
-confirmation arrive.
+The server reports success even when sending fails, the form page shows success
+on most failures too (item 6), and the old mailbox password was rejected once
+from the local dev server (2026-08-03). After rotation, submit one real enquiry
+on the live site and confirm in the **inbox**, not on the page, that both the
+notification and the confirmation arrive.
 
 ### 4. Next.js 15.5.18 → 15.5.29 (P1, agent on owner's go)
 
-`npm audit` lists 14 advisories against the installed version, three critical;
-15.5.29 fixes them within the same major. No reachable path was found in this
-app (no `next/image`, no Server Actions, no rewrites or middleware, not
-Windows-hosted), which is why this is P1 and not P0.
-**Fix:** bump `next` and `eslint-config-next`, run the local gate, confirm the
-Vercel preview. The Next.js 16 major stays a separate P3.
+`npm audit` lists 14 advisories against the installed version. A further seven
+shipped in the vendor's security release of 2026-11-03 and are not yet counted
+by `npm audit`; the same 15.5.29 fixes them. No reachable path was found in
+this app: the image endpoint accepts only first-party, non-SVG files; there are
+no Server Actions, rewrites, middleware, catch-all routes, server-side `fetch`
+calls or Edge routes; it is not Windows-hosted. That is why this is P1 and not
+P0.
+**Fix:** set `next`, `eslint-config-next` and `@next/mdx` to 15.5.29 and
+`react`/`react-dom` to 19.1.10 (explicit version edits; `npm audit fix` will
+not move them), run the local gate, confirm the Vercel preview.
 
 ### 5. `npm audit`: 41 findings (P1, agent on owner's go)
 
-2 critical, 14 high, 24 moderate, 1 low across 633 packages; most have in-range
-fixes. The critical outside Next.js arrives only through type declarations.
-**Fix:** `npm audit fix` (never `--force`), take nodemailer 7.0.13, move
-`@playwright/test`, `axe-core` and `@types/nodemailer` to `devDependencies`,
-re-run the gate, record what remains.
+41 packages flagged: 2 rated critical, 14 high, 24 moderate, 1 low, across 633.
+Most have in-range fixes. The critical outside Next.js arrives only through
+type declarations.
+**Fix:** `npm audit fix` (never `--force`); set nodemailer to 7.0.13
+explicitly; move `@playwright/test`, `axe-core` and `@types/nodemailer` to
+`devDependencies`; review the lockfile diff and prefer versions at least a few
+days old; re-run the gate and record what remains.
 
-### 6. Contact route hardening (P1, agent, independent review)
+### 6. Contact route and form hardening (P1, agent, independent review)
+
+Tier note: the rubric's first row (untrusted-input path in production) could
+make this P0. It is held at P1 because the impact is misuse of outbound mail,
+bounded by the provider's sending limits, not code execution or data access.
+The owner may re-tier.
 
 `src/app/api/contact/route.ts`:
 - **Third-party mail.** The confirmation email goes to whatever address the
@@ -122,17 +163,23 @@ re-run the gate, record what remains.
   no bot check.
 - **Rate limit does not hold.** The limiter is an in-memory map, so on
   serverless the cap is per instance.
-- **False success.** SMTP errors are swallowed; the response says the email
-  was sent whenever SMTP is configured.
+- **False success.** SMTP errors are swallowed; the response says the email was
+  sent whenever SMTP is configured.
 - **Lesser:** input is filtered by blacklist instead of escaped; certificate
-  verification is off outside production; `requireTLS` is not set; form data
-  is logged when SMTP is unconfigured.
+  verification is off outside production; `requireTLS` is not set; form data is
+  logged when SMTP is unconfigured.
 - **Checked and fine:** mail-header injection is not exploitable (the mailer
   strips CR/LF and the address check forbids whitespace); errors do not leak.
 
+`src/components/ContactForm.tsx`:
+- **False success in the browser.** An error is shown only when the response is
+  not OK and the body is JSON with an `error` field. Any other failure shows
+  the success message and clears the form.
+
 **Fix:** drop the confirmation email or gate it behind a bot check; move rate
 limiting to the platform firewall or a shared store; return an error when
-sending fails; escape output properly; always verify TLS.
+sending fails; make the form check `response.ok`; escape output properly;
+always verify TLS.
 
 ### 7. Alerting, CI and branch protection (P2)
 
@@ -141,8 +188,8 @@ None of the bindings the SecOps process assumes exist yet.
 updates; enable non-provider secret scanning patterns; add a rule on `main`
 requiring a pull request.
 **Fix (agent, one PR):** `.github/dependabot.yml` (weekly; minor and patch
-grouped; majors separate), a minimal CI workflow running lint, typecheck and
-`npm audit --audit-level=high`.
+grouped; majors separate), and a CI workflow running lint, typecheck, the
+Playwright tests and `npm audit --audit-level=high`.
 
 ### 8. Security headers (P2, agent)
 
@@ -158,30 +205,60 @@ The project allowlist had grown to 71 entries, including wildcard `git push`,
 that read or change hosting environment variables, plus about 25 entries left
 over from an unrelated project. The session had also been running in an
 automatic permission mode, so these raised no prompts.
-**Fix:** apply the removal list delivered with this review; adopt the
-"Agent permissions review" section of [SECOPS.md](SECOPS.md); decide
-deliberately whether automatic mode is appropriate while `main` is unprotected.
+**Fix:** apply the removal list delivered with this review; adopt the "Agent
+permissions review" section of [SECOPS.md](SECOPS.md); decide deliberately
+whether automatic mode is appropriate while `main` is unprotected.
 
-### 11. nodemailer major upgrade (Park, documented)
+### 11. Mail password storage (P2, human)
+
+- In Vercel, store the new mail password as a **Sensitive** variable scoped to
+  **Production only**, and remove it from Development. (A platform incident in
+  April 2026 exposed non-sensitive environment variables for some customers.)
+- Preview deployments sit behind Vercel sign-in; the `vercel.app` production
+  alias is public and should carry `noindex` or redirect to the domain.
+- Locally: remove the unused hosting entries from the environment file, set its
+  mode to `600`, and prefer no SMTP credentials (or a test mailbox) for local
+  development.
+
+### 12. nodemailer major upgrade (P3, on its own)
 
 Clearing all nodemailer advisories needs 10.x, three majors up. Practical
 impact here is low: inputs are length-capped and constrained by the address
-check. **Unparks when:** items 4 to 6 have landed. Do it alone, verified by a
-real send on a preview.
+check. 10.5.0 was published on 2026-11-10; do not adopt a same-day release.
+Do it alone, after items 4 to 6, verified by a real send on a preview.
 
-### 12. Cleanup (P3)
+### 13. Next.js 16 (P3, dated)
+
+Security releases for 15.x end on 2027-01-31. Schedule the major before then,
+on its own, with the full gate.
+
+### 14. Cleanup (P3)
 
 - Delete the unused `.gitlab-ci.yml`, the empty `next.config.ts` beside the
   live `next.config.mjs`, and the retired `archive/deploy*.sh` scripts.
-- Stop tracking `playwright-report/` and `test-results/`; add both, and
-  `.claude/worktrees/`, to `.gitignore`.
+- Stop tracking `playwright-report/` and `test-results/` and ignore them; also
+  ignore `.claude/settings.local.json` in the repo's own `.gitignore`.
 - Pin a Node version (`engines` or `.nvmrc`).
 - Tighten mail DNS once the contact flow is fixed: SPF is `~all` and DMARC is
   `p=none`, so the domain can be spoofed today.
 - `/methods` redirects to an external blog; repoint it on-domain.
 - Remove unused GitHub App integrations from the repo.
-- Preview deployments use the production mailbox credentials; consider
-  separate values or Deployment Protection.
+
+## Wider sweep (workflow step 2), done by the second review
+
+- **Next.js:** security release pre-announced 2026-10-27, shipped 2026-11-03 in
+  15.5.29 (seven advisories; none reachable here). 15.x security releases end
+  2027-01-31.
+- **React:** backports 19.1.10 fix the server packages vendored inside Next;
+  take it with the Next bump.
+- **nodemailer:** no report of the official package being compromised;
+  lookalike packages exist, so check the name on any install.
+- **Vercel:** April 2026 incident, see item 11.
+- **npm supply-chain campaigns:** none of the known 2025 to 2026 campaigns
+  touches the lockfile. `keyv` is present (dev only) at a version outside the
+  August 2026 worm's malicious release. The lockfile last changed 2026-05-29.
+  This was a bounded search, not an all-clear.
+- **No tier changed** as a result.
 
 ## Verified good
 
@@ -189,33 +266,24 @@ real send on a preview.
   with sha512 integrity hashes; no git or tarball sources.
 - **Install scripts:** none in the project manifest; three expected transitive
   ones.
-- **`.env.local`** is ignored and was never committed.
-- **No SSH key was generated by an agent**; no deploy keys exist on the repo.
-- **Worktree and scratch sweep:** no env, key or token files in any agent
-  worktree or scratch area.
+- **The local environment file** is ignored and was never committed.
+- **Agent worktrees** hold no env, key or token files.
 
 ## Not checked
 
-- Whether either old credential still worked before rotation (testing would
-  have meant authenticating with it).
-- Vercel project settings (env scopes, Deployment Protection, firewall rules).
+- Whether either old credential still worked before rotation.
+- Vercel project settings (variable scopes, firewall rules).
 - Whether the repository was cloned or scraped while the credentials were
   public; assume it was.
-- Whether the Next.js image-optimizer advisories are unreachable on Vercel;
-  the reasoning rests on platform behaviour, not a vendor statement.
-- The wider sweep of vendor security blogs and supply-chain news (workflow
-  step 2). In progress as part of the independent second review.
+- Secret-scanning and deploy-key state on GitHub (needs an authenticated call;
+  reported by the first review only).
 
 ## GitHub Support request (owner)
 
-After a history rewrite, GitHub still serves the old commits by direct link
-and keeps them under merged pull requests. To purge them, open a ticket at
-`https://support.github.com/request` under "Remove data from a repository I
-own", and give: the repository name, the pull request numbers affected, the
-"First Changed Commit" reported by `git filter-repo`, and a request to delete
-the pull-request refs, run garbage collection, and clear cached views.
-
-## Second review
-
-This document and the private evidence file behind it are being checked by a
-second independent agent. Its corrections will be folded in here, dated.
+Only after revocation is confirmed. Open a ticket at
+`https://support.github.com/request` for removing sensitive data from a
+repository you own, and give: the repository name, the number of affected pull
+requests (two), the "First Changed Commit" reported by `git filter-repo`, and a
+request to delete the pull-request refs, run garbage collection, and clear
+cached views. Support may decline where rotation mitigates the risk; if so, the
+remaining option is recreating the repository.
