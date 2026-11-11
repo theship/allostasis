@@ -2,6 +2,30 @@
 
 All notable structural, positioning, and architectural changes to the Allostasis AI site.
 
+## 2026-11-10 — Security: credential purge, review, and SecOps process
+
+Active secfix day. Full detail in [security-review-2026-11-10.md](security-review-2026-11-10.md).
+
+### Fixed
+- **Two credentials removed from the repository and its entire history.** A mailbox app password
+  (in a deployment doc) and a hosting FTP password (in an archived deploy script) had been
+  committed in November 2025. Both are being rotated by the owner, and both were replaced with
+  placeholders in every commit using `git filter-repo`; 28 of 30 commits were rewritten and all branches
+  force-pushed. **Every commit SHA from November 2025 onward changed: existing clones must be
+  re-cloned.**
+
+### Added
+- [SECOPS.md](SECOPS.md): the dependency-watch, notification and prioritization process for this
+  repo, with rules for agents (duty to disclose security issues, correcting wrong statements with
+  a follow-up action, credential handling, authorisation) and an agent permissions review.
+- Root `CLAUDE.md`: the standing agent rules, loaded by every session.
+- `.gitignore`: agent worktrees are no longer left untracked in the tree.
+
+### Open (prioritised in the review)
+- P1: Next.js 15.5.29; `npm audit fix`; contact-route hardening; confirm the live form delivers.
+- P2: Dependabot alerts, CI and branch protection; security headers; trim agent permissions.
+- Owner: GitHub Support request to purge the old commits from cached views and pull requests.
+
 ## 2026-07-30 — The field-guide inversion (build spec v2.1)
 
 Content + IA delta on the existing app. The site previously sold with homepage assertion and linked
