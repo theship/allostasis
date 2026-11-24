@@ -5,7 +5,13 @@ import LayerCard from "@/components/LayerCard";
 import OfferCards from "@/components/OfferCards";
 
 const SITE_URL = "https://allostasis.ai";
-const g = siteCopy.fieldGuide;
+// The dateline fields may be commented out in copy.ts; their surfaces render
+// only when present (metadata/JSON-LD drop undefined values on their own).
+const g: typeof siteCopy.fieldGuide & {
+  updated?: string;
+  updatedISO?: string;
+  readingTimeMinutes?: number;
+} = siteCopy.fieldGuide;
 
 export const metadata: Metadata = {
   title: { absolute: g.meta.title },
@@ -60,11 +66,17 @@ export default function AgentReadinessPage() {
         >
           {g.subtitle}
         </p>
-        <p className="mt-8 font-mono text-xs uppercase tracking-[0.18em] text-paper-400">
-          <span>Updated {g.updated}</span>
-          <span className="px-2 text-paper-500">·</span>
-          <span>{g.readingTimeMinutes} min read</span>
-        </p>
+        {(g.updated || g.readingTimeMinutes != null) && (
+          <p className="mt-8 font-mono text-xs uppercase tracking-[0.18em] text-paper-400">
+            {g.updated && <span>Updated {g.updated}</span>}
+            {g.updated && g.readingTimeMinutes != null && (
+              <span className="px-2 text-paper-500">·</span>
+            )}
+            {g.readingTimeMinutes != null && (
+              <span>{g.readingTimeMinutes} min read</span>
+            )}
+          </p>
+        )}
       </header>
 
       {/* ---------- Opening ---------- */}
