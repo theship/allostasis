@@ -15,10 +15,9 @@
     "@mdx-js/react": "^3.1.0",
     "@next/mdx": "^15.4.7",
     "@playwright/test": "^1.54.2",
-    "@types/nodemailer": "^7.0.0",
     "axe-core": "^4.10.3",
-    "next": "15.5.18",
-    "nodemailer": "^7.0.5",
+    "next": "^15.5.29",
+    "nodemailer": "^10.6.1",
     "react": "19.1.0",
     "react-dom": "19.1.0"
   },
