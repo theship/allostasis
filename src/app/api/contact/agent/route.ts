@@ -104,7 +104,8 @@ export async function POST(request: Request) {
       const who = lead.agentName
         ? `${lead.agentName}${lead.operator ? ` (${lead.operator})` : ""}`
         : "An AI agent";
-      await transporter.sendMail({
+      try {
+        await transporter.sendMail({
         from: FROM(),
         to: lead.principalEmail,
         subject: "Confirm: your agent contacted Allostasis AI",
@@ -123,7 +124,14 @@ ${confirmUrl}
 If you didn't ask for this, do nothing — the request expires on its own in 72 hours and is never delivered.
 
 — Allostasis AI`,
-      });
+        });
+      } catch (emailError) {
+        console.error("Agent-contact confirmation email failed:", emailError);
+        return NextResponse.json(
+          { error: "The confirmation email to your principal could not be sent. A human can write to info@allostasis.ai directly." },
+          { status: 502 }
+        );
+      }
     } else {
       console.log("Agent contact (no SMTP configured); confirm URL:", confirmUrl);
     }

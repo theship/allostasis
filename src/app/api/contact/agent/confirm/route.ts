@@ -46,7 +46,8 @@ export async function GET(request: Request) {
 
   const transporter = createTransporter();
   if (transporter) {
-    await transporter.sendMail({
+    try {
+      await transporter.sendMail({
       from: FROM(),
       to: TO(),
       replyTo: lead.principalEmail,
@@ -69,7 +70,15 @@ METADATA
 Submitted: ${lead.submittedAt}
 Confirmed: ${new Date().toISOString()}
 Submitting IP: ${lead.ip}`,
-    });
+      });
+    } catch (emailError) {
+      console.error("Agent lead delivery failed:", emailError);
+      return page(
+        "Something went wrong",
+        "Your confirmation worked, but the message could not be delivered. Please email info@allostasis.ai directly.",
+        502
+      );
+    }
   } else {
     console.log("Agent lead confirmed (no SMTP configured):", lead);
   }

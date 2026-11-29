@@ -147,8 +147,18 @@ ${JSON.stringify(sanitizedData, null, 2)}
             </pre>
           `
         });
+      } catch (emailError) {
+        // A dropped lead must not masquerade as success (e.g. stale SMTP
+        // credentials after a rotation) — tell the submitter.
+        console.error('SMTP delivery of the contact request failed:', emailError);
+        return NextResponse.json(
+          { error: 'Your message could not be delivered. Please email info@allostasis.ai directly.' },
+          { status: 502 }
+        );
+      }
 
-        // Send confirmation email to the submitter
+      // Confirmation to the submitter is best-effort: the lead is already in.
+      try {
         await transporter.sendMail({
           from: process.env.SMTP_FROM || 'info@allostasis.ai',
           to: sanitizedData.email,
@@ -188,8 +198,7 @@ This is an automated confirmation. Your data is handled securely and will only b
 
         console.log('Emails sent successfully via SMTP (admin + confirmation)');
       } catch (emailError) {
-        console.error('SMTP email sending failed:', emailError);
-        // Don't fail the request if email fails - you might want to queue it for retry
+        console.error('Confirmation email failed (lead was delivered):', emailError);
       }
     } else {
       // Log for development when no SMTP is configured
