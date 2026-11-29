@@ -121,9 +121,14 @@
 /* ---- Field Guide figures ----
    Inline SVGs ship no width/height (viewBox only), so size them to the measure.
    The print swap (.fg-screen / .fg-print) lives in the print block below. */
-.fg-figure svg,
-.fg-figure img {
+.fg-figure svg {
   display: block;
+  width: 100%;
+  height: auto;
+}
+/* No display here: the cream img stays Tailwind-hidden on screen, and the
+   print block below makes it block with !important. */
+.fg-figure img.fg-print {
   width: 100%;
   height: auto;
 }
