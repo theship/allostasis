@@ -103,7 +103,7 @@ export const home = {
   hero: {
     headline: "An agent with a vision performs better",
     subhead:
-      "Every agent builds a picture of how your organization from the data objects it can reach. Where those objects don't carry your vision, the agent fills the gap with confident guesses, at scale. We map where your vision is leaking out of the objects your agents read, and what it takes to close the gap.",
+      "Every agent builds a picture of how your organization works from the data objects it can reach. Where those objects don't carry your vision, the agent fills the gap with confident guesses, at scale. We map where your vision is leaking out of the objects your agents read, and what it takes to close the gap.",
     primaryCta: { label: cta.fieldGuideLabel, href: routes.fieldGuide },
     secondaryCta: { label: cta.primaryLabel, href: routes.contact },
   },
@@ -113,10 +113,10 @@ export const home = {
     paragraphs: [
       "Everything valuable in your company begins as leadership vision. Bringing that vision to life generates data all over the org: specs, code, pipelines, CRM records, internal messages, support threads. Almost none of that data were designed to carry the vision along: the same entity is named three ways, definitions go stale at different rates in different systems, reasoning stays in someone's head while only the procedural steps are recorded. The data drift away from the original intent.",
       "Humans absorb drifts in judgment. Agents can't. They act on the data objects literally, at scale, and carry ambiguity downstream into further reasoning and tasks. We call the distance between what leadership means and what the objects say the vision gap. Closing it is architecture work, not transcription work. And it's the part of agent-readiness that no one in the org chart currently owns.",
-      "Use the Field Guide tests this week to find the where in your own organization your confusing your agents.",
+      "Use the Field Guide tests this week to find where in your own organization you're confusing your agents.",
     ],
     link: {
-      label: "Read: How to Confuse an Agent",
+      label: "Read: How to Confuse Your Agents",
       href: routes.fieldGuide,
     },
   },
@@ -126,7 +126,7 @@ export const home = {
   },
 
   closingCta: {
-    heading: "Find out how much of your vision your agents reads.",
+    heading: "Find out how much of your vision your agents read.",
     body:
       "We run a fixed-scope and fixed-price audit similar to the tests in the Field Guide, and tell you where your agents are guessing.",
     cta: { label: cta.primaryLabel, href: routes.contact },
@@ -171,10 +171,10 @@ export type Layer = {
 export const fieldGuide = {
   meta: {
     title:
-      "How to Confuse your Agent",
+      "How to Confuse Your Agents",
     description:
-      "Organizational legibility experiments to test you can run in-house to discover where agent assumptions comes from, where context breaks, and how to test for it.",
-    ogTitle: "How to Confuse your Agent: Organizational Legibility Experiments",
+      "Organizational-legibility experiments you can run in-house: where agent assumptions come from, where context breaks, and how to test for it.",
+    ogTitle: "How to Confuse Your Agents: Organizational Legibility Experiments",
     ogDescription: "Field Guide · Allostasis",
   },
 
@@ -185,7 +185,7 @@ export const fieldGuide = {
 
   // Maintained by hand; bump on edits. `updatedISO` backs the JSON-LD dateModified.
   // updated: "November 2026",
-     updatedISO: "2026-11-30",
+  updatedISO: "2026-11-29",
   // Computed from the guide's body copy (~2,500 words @ 225wpm); recompute on edits.
   // readingTimeMinutes: 11,
 
@@ -199,8 +199,8 @@ export const fieldGuide = {
     heading: "Agent-readiness is not a prompting problem.",
     paragraphs: [
       "\"We documented everything and the agent still guesses\" is such a common report.",
-      "Humans execute based on the world they perceive and on the information they have access to. Their execution begins with someone's vision: a founder's thesis, a product lead's read on the customer. Execution on that vision generates work product. But it also produces artifacts all over the org that were most-likely not designed to carry the vision that inspired them. So foundational meaning drifts: the same entity is named different ways, a definition current in one system is stale in another, someone's rationale for a workflow is stuck in their head while they record only the operational procedures.",
-      "Discovering the difference between data and vision takes forensics. Humans agility allows them to absorb the delta between an ocean of data and a foundational vision. How do AI agents handle the gap? They can burrow deep into the data pool. But it's stunning how literally they act against their assumed knowledge. As they iterate, create their own artifacts and hand them off, foundational context dies. And because agents are scaling capacity, the consequences can be catastrophic.",
+      "Humans execute based on the world they perceive and on the information they have access to. Their execution begins with someone's vision: a founder's thesis, a product lead's read on the customer. Execution on that vision generates work product. But it also produces artifacts all over the org that were most likely not designed to carry the vision that inspired them. So foundational meaning drifts: the same entity is named different ways, a definition current in one system is stale in another, someone's rationale for a workflow is stuck in their head while they record only the operational procedures.",
+      "Discovering the difference between data and vision takes forensics. Humans' agility allows them to absorb the delta between an ocean of data and a foundational vision. How do AI agents handle the gap? They can burrow deep into the data pool. But it's stunning how literally they act against their assumed knowledge. As they iterate, create their own artifacts and hand them off, foundational context dies. And because agents are scaling capacity, the consequences can be catastrophic.",
       "We call the distance between what leadership means and what the data say the vision gap. Agent-readiness is the work of closing it: architecture work, not transcription work. That distinction drives everything that follows.",
     ],
   },
@@ -229,11 +229,11 @@ export const fieldGuide = {
           number: "1",
           name: "Vision & principles",
           intro:
-            "Every organization runs on a set of positions its leadership treats as settled: what to optimize, what to refuse, which tradeoffs are already decided. Very little of that is usually written anywhere an agent can retrieve it. When an agent hits a genuine tradeoff, it should be reasoning from your positions not from the median opinion of its training data.",
+            "Every organization runs on a set of positions its leadership treats as settled: what to optimize, what to refuse, which tradeoffs are already decided. Very little of that is usually written anywhere an agent can retrieve it. When an agent hits a genuine tradeoff, it should be reasoning from your positions, not from the median opinion of its training data.",
           failurePattern: {
             label: "Failure pattern",
             body:
-              "The vision exists comms channels, in pitch decks, and all-hands recordings. The agent consumes all of it and flattens it into a probability mass. So when it hits a real tradeoff, if the vision is stuck in the visionary's head, the resolution is the internet's average answer, not yours.",
+              "The vision exists in comms channels, in pitch decks, and all-hands recordings. The agent consumes all of it and flattens it into a probability mass. So when it hits a real tradeoff, if the vision is stuck in the visionary's head, the resolution is the internet's average answer, not yours.",
           },
           procedure: {
             label: "The tradeoff probe",
@@ -264,7 +264,7 @@ export const fieldGuide = {
           good: {
             label: "Passing the bar",
             body:
-              "Data contracts: explicit, owned, versioned agreements about what an object means and guarantees, between the team that produces it and the teams that consume it. Enforce it at the object, not on a wiki page.",
+              "Data contracts: explicit, owned, versioned agreements about what an object means and guarantees, between the team that produces it and the teams that consume it. Enforce them at the object, not on a wiki page.",
           },
         },
       ],
@@ -343,7 +343,7 @@ export const fieldGuide = {
           number: "5",
           name: "Workflows from observation",
           tagline:
-            "The documented workflow describes what the work actually is not who used to do it.",
+            "The documented workflow describes what the work actually is, not who used to do it.",
           intro:
             "There's at least one person in your org whose undocumented knowledge is what keeps a process running, and that knowledge is real. But there's a trap in transcribing it directly. The workflow a human runs is shaped by human role boundaries. A pipeline that mimics those roles inherits their seams. Context dies in the handoff. The durable property to audit is whether your documented workflows were ever validated against observation. Did anyone watch the work being attempted by a capable person outside the group, or by an agent? Is the wiki org-chart folklore?",
           failurePattern: {
