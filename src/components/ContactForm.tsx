@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import siteCopy from "@/content/copy";
 
 const EMPTY = {
@@ -9,10 +9,8 @@ const EMPTY = {
   phone: "",
   company: "",
   role: "",
-  challenge: "",
-  timeline: "",
-  budget: "",
-  details: "",
+  // Honeypot: humans never see or fill this field.
+  website: "",
 };
 
 const fieldClass =
@@ -26,10 +24,10 @@ export default function ContactForm() {
   const [showMessage, setShowMessage] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
+  // Used with the honeypot to filter non-human submissions server-side.
+  const mountedAt = useRef(Date.now());
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>
-  ) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
@@ -42,7 +40,10 @@ export default function ContactForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({
+          ...formData,
+          elapsedMs: Date.now() - mountedAt.current,
+        }),
       });
 
       let data;
@@ -75,13 +76,13 @@ export default function ContactForm() {
         <div className="grid gap-6 md:grid-cols-3">
           <div>
             <label htmlFor="name" className="mb-2 block font-sans text-sm font-medium text-paper-200">
-              {f.name.label} *
+              {f.name.label} {f.name.required && "*"}
             </label>
             <input
               type="text"
               id="name"
               name="name"
-              required
+              required={f.name.required}
               value={formData.name}
               onChange={handleChange}
               className={fieldClass}
@@ -90,13 +91,13 @@ export default function ContactForm() {
           </div>
           <div>
             <label htmlFor="email" className="mb-2 block font-sans text-sm font-medium text-paper-200">
-              {f.email.label} *
+              {f.email.label} {f.email.required && "*"}
             </label>
             <input
               type="email"
               id="email"
               name="email"
-              required
+              required={f.email.required}
               value={formData.email}
               onChange={handleChange}
               className={fieldClass}
@@ -105,13 +106,14 @@ export default function ContactForm() {
           </div>
           <div>
             <label htmlFor="phone" className="mb-2 block font-sans text-sm font-medium text-paper-200">
-              {f.phone.label}
+              {f.phone.label} {f.phone.required && "*"}
             </label>
             <input
               type="tel"
               id="phone"
               name="phone"
               autoComplete="tel"
+              required={f.phone.required}
               value={formData.phone}
               onChange={handleChange}
               className={fieldClass}
@@ -123,13 +125,13 @@ export default function ContactForm() {
         <div className="grid gap-6 md:grid-cols-2">
           <div>
             <label htmlFor="company" className="mb-2 block font-sans text-sm font-medium text-paper-200">
-              {f.company.label} *
+              {f.company.label} {f.company.required && "*"}
             </label>
             <input
               type="text"
               id="company"
               name="company"
-              required
+              required={f.company.required}
               value={formData.company}
               onChange={handleChange}
               className={fieldClass}
@@ -138,12 +140,13 @@ export default function ContactForm() {
           </div>
           <div>
             <label htmlFor="role" className="mb-2 block font-sans text-sm font-medium text-paper-200">
-              {f.role.label}
+              {f.role.label} {f.role.required && "*"}
             </label>
             <input
               type="text"
               id="role"
               name="role"
+              required={f.role.required}
               value={formData.role}
               onChange={handleChange}
               className={fieldClass}
@@ -152,80 +155,17 @@ export default function ContactForm() {
           </div>
         </div>
 
-        <div>
-          <label htmlFor="challenge" className="mb-2 block font-sans text-sm font-medium text-paper-200">
-            {f.challenge.label} *
-          </label>
-          <select
-            id="challenge"
-            name="challenge"
-            required
-            value={formData.challenge}
+        {/* Honeypot — visually hidden and skipped by keyboard; bots fill it, humans can't. */}
+        <div aria-hidden="true" className="absolute -left-[9999px] top-auto h-px w-px overflow-hidden">
+          <label htmlFor="website">Website</label>
+          <input
+            type="text"
+            id="website"
+            name="website"
+            tabIndex={-1}
+            autoComplete="off"
+            value={formData.website}
             onChange={handleChange}
-            className={fieldClass}
-          >
-            <option value="">{f.challenge.placeholder}</option>
-            {f.challenge.options.map((opt) => (
-              <option key={opt.value} value={opt.value}>
-                {opt.label}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="grid gap-6 md:grid-cols-2">
-          <div>
-            <label htmlFor="timeline" className="mb-2 block font-sans text-sm font-medium text-paper-200">
-              {f.timeline.label}
-            </label>
-            <select
-              id="timeline"
-              name="timeline"
-              value={formData.timeline}
-              onChange={handleChange}
-              className={fieldClass}
-            >
-              <option value="">{f.timeline.placeholder}</option>
-              {f.timeline.options.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label htmlFor="budget" className="mb-2 block font-sans text-sm font-medium text-paper-200">
-              {f.budget.label}
-            </label>
-            <select
-              id="budget"
-              name="budget"
-              value={formData.budget}
-              onChange={handleChange}
-              className={fieldClass}
-            >
-              <option value="">{f.budget.placeholder}</option>
-              {f.budget.options.map((opt) => (
-                <option key={opt.value} value={opt.value}>
-                  {opt.label}
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
-
-        <div>
-          <label htmlFor="details" className="mb-2 block font-sans text-sm font-medium text-paper-200">
-            {f.details.label}
-          </label>
-          <textarea
-            id="details"
-            name="details"
-            rows={6}
-            value={formData.details}
-            onChange={handleChange}
-            className={`${fieldClass} resize-none`}
-            placeholder={f.details.placeholder}
           />
         </div>
 
