@@ -50,7 +50,7 @@ npm run dev
 # Fill out form and test
 ```
 **Goal:** Verify contact form works locally before deployment
-**Expected:** Emails should arrive at info@allostasis.ai
+**Expected:** Emails should arrive at adminemail
 **Status:** ✅ Local testing confirmed working
 
 ---
@@ -179,10 +179,10 @@ git push origin main
 | `SMTP_HOST` | `smtp.gmail.com` | Production, Preview, Development |
 | `SMTP_PORT` | `587` | Production, Preview, Development |
 | `SMTP_SECURE` | `false` | Production, Preview, Development |
-| `SMTP_USER` | `info@allostasis.ai` | Production, Preview, Development |
-| `SMTP_PASS` | `REDACTED-SMTP-APP-PASSWORD` | Production, Preview, Development |
-| `SMTP_FROM` | `info@allostasis.ai` | Production, Preview, Development |
-| `SMTP_TO` | `info@allostasis.ai` | Production, Preview, Development |
+| `SMTP_USER` | `adminemail` | Production, Preview, Development |
+| `SMTP_PASS` | `fnck thee watt mane` | Production, Preview, Development |
+| `SMTP_FROM` | `adminemail` | Production, Preview, Development |
+| `SMTP_TO` | `adminemail` | Production, Preview, Development |
 | `MAX_REQUESTS_PER_HOUR` | `10` | Production, Preview, Development |
 
 **Important:** All environment variables configured for all three environments
@@ -227,7 +227,7 @@ git push origin main
 ### Task 4.2: Verify Email Delivery ✅ DONE
 **Location:** Email inbox
 **Check two inboxes:**
-1. `info@allostasis.ai` - Should receive admin notification
+1. `adminemail` - Should receive admin notification
 2. Your test email - Should receive confirmation email
 
 **Timeline:** Emails should arrive within 1-2 minutes
@@ -398,7 +398,7 @@ https://www.whatsmydns.net/
 2. Use your real email address
 3. Submit form
 4. Verify success message appears
-5. Check `info@allostasis.ai` inbox for admin notification
+5. Check `adminemail` inbox for admin notification
 6. Check your email for confirmation
 
 **Timeline:** Both emails should arrive within 1-2 minutes
@@ -438,7 +438,7 @@ This site is deployed on Vercel.
 1. Commit changes to `main` branch
 2. Push to GitHub: `git push origin main`
 3. Vercel automatically deploys (2-3 minutes)
-4. View deployment status: https://vercel.com/theship/allostasis
+4. View deployment status: vercelappuri
 
 ### Environment Variables
 Configure these in Vercel dashboard (Settings → Environment Variables):

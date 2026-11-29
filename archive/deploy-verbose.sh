@@ -9,9 +9,9 @@ echo "========================================="
 echo ""
 
 # FTP credentials (hardcoded for now to avoid parsing issues)
-FTP_USER="allovhac"
-FTP_PASS="REDACTED-FTP-PASSWORD"
-FTP_HOST="server113.web-hosting.com"
+FTP_USER="ftpusername"
+FTP_PASS="ftpserverpassword"
+FTP_HOST="ftpserveruri"
 FTP_PORT="21"
 
 echo "📋 Deployment Configuration:"
