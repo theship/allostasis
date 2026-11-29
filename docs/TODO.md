@@ -12,12 +12,13 @@ without the item.
 
 | Priority | Owner | Where | Item |
 | --- | --- | --- | --- |
-| P2 | operator | `src/content/copy.ts:276` | layer intro seeded from the retired group headings and layer copy — rewrite in your own words. |
-| P2 | operator | `src/content/copy.ts:312` | layer intro seeded from the retired group headings and layer copy — rewrite in your own words. |
+| P2 | operator | `src/content/copy.ts:291` | layer intro seeded from the retired group headings and layer copy — rewrite in your own words. |
+| P2 | operator | `src/content/copy.ts:327` | layer intro seeded from the retired group headings and layer copy — rewrite in your own words. |
+| P2 | operator | `src/content/copy.ts:495` | Rebecca Hauck (Sr TPM, PayPal) — "Metadata in a structured format provides extra context that lets agents do more than just poke around blindly" — The New Stack, June 2025. The site blocks bots, so the wording is search-index-verified only: click-verify at https://thenewstack.io/paypal-on-how-to-prepare-apis-for-agentic-ai-future/ then add it here. |
 | P2 | operator | `src/content/copy.ts:81` | add duration ("N weeks") to this meta line when decided — do not invent. |
 | P3 | agent | `src/app/agent-readiness/opengraph-image.tsx:9` | render the OG card in Fraunces if a branded face is wanted. |
 | P3 | agent | `src/app/opengraph-image.tsx:8` | render the OG card in Fraunces if a branded face is wanted. |
 | P3 | operator | `src/app/page.tsx:71` | Proof/Results section — add when first case study lands |
-| P3 | operator | `src/content/copy.ts:423` | optional strengthening citation on AI-program measurement immaturity (verify current McKinsey State of AI ROI-measurement figures before citing). Section ships fine without it. |
+| P3 | operator | `src/content/copy.ts:438` | optional strengthening citation on AI-program measurement immaturity (verify current McKinsey State of AI ROI-measurement figures before citing). Section ships fine without it. |
 
-7 open items.
+8 open items.

@@ -165,6 +165,21 @@ export type Layer = {
   experiments: Experiment[];
 };
 
+/** One entry in the Evidence section: real-world corroboration, by kind. */
+export type EvidenceItem = {
+  kind: "citation" | "case" | "quote" | "testimonial";
+  /** Verbatim words (for quote/testimonial) or the claim (citation/case). */
+  claim: string;
+  /** Who: name, title, organization. */
+  source: string;
+  /** Where it appeared; rendered as the link text. */
+  venue: string;
+  href: string;
+  date?: string;
+  /** Qualifier shown with the venue, e.g. a sponsored-content disclosure. */
+  note?: string;
+};
+
 // ---------- Field Guide (/agent-readiness) ----------
 // The canonical long-form artifact. Three layers in process order: content,
 // domain of interest, operations. Seven experiments, numbered 1-7, flat.
@@ -425,6 +440,65 @@ export const fieldGuide = {
       // citing). Section ships fine without it.
       "We don't claim a certification that doesn't exist. We measure direction of change on the seven experiments above, and we show our work: the rubric is part of the audit deliverable. And clients keep the rubric.",
     ],
+  },
+
+  // Verbatim quotes only, verified at the linked source (research register:
+  // alee/research_notes/evidence-quotes-verified-2026-11-24.md). Handling rule:
+  // talks and press are quote-and-tell; personal posts are ask-first.
+  evidence: {
+    heading: "You don't have to take our word for it",
+    intro:
+      "People running agent programs at scale keep arriving at the same place: the model is not the constraint, the organization's legibility is.",
+    items: [
+      {
+        kind: "quote",
+        claim: "Your AI is only ever as good as what it has to work with.",
+        source: "Ryan McGrew, VP of Product (AI Agents & Knowledge), Zendesk",
+        venue: "Zendesk blog",
+        href: "https://www.zendesk.com/blog/zendesk-insights/expertise/getting-ai-right-starts-with-knowledge-a-guide-for-service-leaders/",
+      },
+      {
+        kind: "quote",
+        claim:
+          "The model provides the reasoning, but the knowledge dictates the outcome.",
+        source: "Hannah Deveney, Senior Director of Product Management, Zendesk",
+        venue: "CX Today",
+        href: "https://www.cxtoday.com/ai-automation-in-cx/zendesk-your-ai-is-only-as-good-as-your-knowledge-zendesk-cs-0064/",
+        date: "August 2026",
+        note: "sponsored Zendesk content",
+      },
+      {
+        kind: "quote",
+        claim:
+          "We can take the information received from different devices, collect enough signals and integrate them through an orchestrated AI layer to infer intent and give more context.",
+        source: "Gilles Drieu, SVP & CTO, ADT",
+        venue: "ADT Newsroom",
+        href: "https://news.adt.com/innovations/the-shift-from-smart-to-intelligent-how-adt-is-redefining-the-future-of-home-security",
+        date: "January 2026",
+      },
+      {
+        kind: "quote",
+        claim: "You need data about your data, right?",
+        source: "Christophe Coenraets, SVP, Salesforce",
+        venue: "Stack Overflow podcast",
+        href: "https://stackoverflow.blog/2025/05/16/salesforce-wants-to-do-for-agentic-ai-what-they-did-for-saas/",
+        date: "May 2025",
+      },
+      {
+        kind: "quote",
+        claim: "Your agents are only as useful as the context they can access.",
+        source: "Alan Braun, Head of Product, Ecosystem, Atlassian",
+        venue: "Atlassian blog",
+        href: "https://www.atlassian.com/blog/company-news/closing-the-ai-context-gap",
+        date: "July 2026",
+      },
+      // TODO(operator, P2): Rebecca Hauck (Sr TPM, PayPal) — "Metadata in a
+      // structured format provides extra context that lets agents do more than
+      // just poke around blindly" — The New Stack, June 2025. The site blocks
+      // bots, so the wording is search-index-verified only: click-verify at
+      // https://thenewstack.io/paypal-on-how-to-prepare-apis-for-agentic-ai-future/
+      // then add it here.
+    ] as EvidenceItem[],
   },
 
   pullQuote: {

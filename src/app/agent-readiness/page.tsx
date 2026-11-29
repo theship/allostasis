@@ -4,6 +4,7 @@ import siteCopy from "@/content/copy";
 import LayerCard from "@/components/LayerCard";
 import OfferCards from "@/components/OfferCards";
 import FieldGuideFigure from "@/components/FieldGuideFigure";
+import EvidenceList from "@/components/EvidenceList";
 
 const SITE_URL = "https://allostasis.ai";
 // The dateline fields may be commented out in copy.ts; their surfaces render
@@ -153,6 +154,19 @@ export default function AgentReadinessPage() {
               {p}
             </p>
           ))}
+        </div>
+      </section>
+
+      {/* ---------- Evidence ---------- */}
+      <section className="mx-auto mt-20 max-w-5xl border-t border-ink-800 pt-16 md:mt-28 md:pt-20">
+        <h2 className="max-w-3xl font-display text-3xl font-semibold leading-tight tracking-tightish text-paper-50 md:text-4xl">
+          {g.evidence.heading}
+        </h2>
+        <p className="mt-8 max-w-measure font-body text-lg leading-relaxed text-paper-200">
+          {g.evidence.intro}
+        </p>
+        <div className="mt-12">
+          <EvidenceList items={g.evidence.items} />
         </div>
       </section>
 
