@@ -41,6 +41,11 @@ const jsonLd = {
   url: `${SITE_URL}/agent-readiness`,
   dateModified: g.updatedISO,
   inLanguage: "en",
+  audience: {
+    "@type": "BusinessAudience",
+    audienceType:
+      "CTOs, platform leads, and founders deploying AI agents on their own organization",
+  },
   author: { "@id": `${SITE_URL}/#julee-burdekin` },
   publisher: { "@id": `${SITE_URL}/#allostasis` },
   mainEntityOfPage: `${SITE_URL}/agent-readiness`,

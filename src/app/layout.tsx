@@ -89,6 +89,11 @@ const jsonLd = {
       image: `${SITE_URL}/icon-512.png`,
       founder: { "@id": `${SITE_URL}/#julee-burdekin` },
       areaServed: "Worldwide",
+      audience: {
+        "@type": "BusinessAudience",
+        audienceType:
+          "CTOs, platform leads, and founders deploying AI agents on their own organization",
+      },
       knowsAbout: [
         "Agent-readiness",
         "Organizational legibility",
@@ -96,6 +101,7 @@ const jsonLd = {
         "Data contracts",
         "Enterprise ontology",
         "Knowledge graph for AI",
+        "Dynamic ontology",
         "Semantic layer",
         "Agent evals",
       ],
