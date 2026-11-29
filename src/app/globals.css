@@ -118,6 +118,16 @@
   }
 }
 
+/* ---- Field Guide figures ----
+   Inline SVGs ship no width/height (viewBox only), so size them to the measure.
+   The print swap (.fg-screen / .fg-print) lives in the print block below. */
+.fg-figure svg,
+.fg-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 /* ---- Print ----
    The screen design is light-on-dark: pale text over an ink background painted by
    <body>. Browsers drop background colours when printing (the print dialog's
@@ -193,5 +203,18 @@
   .btn-primary,
   .btn-secondary {
     border: 1px solid #999 !important;
+  }
+
+  /* Field Guide figures: the screen variants are cream line work (invisible on
+     paper, and SVG fill is untouched by the colour flattening above), so print
+     swaps in the ivory-plate <img> variant and keeps each figure on one page. */
+  .fg-screen {
+    display: none !important;
+  }
+  .fg-print {
+    display: block !important;
+  }
+  .fg-figure {
+    break-inside: avoid;
   }
 }

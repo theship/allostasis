@@ -124,8 +124,8 @@ const LABELS = {
     },
     {
       n: 5, layer: 2,
-      name: "Workflows from observation, not the org chart",
-      nameLines: ["Workflows from", "observation, not", "the org chart"],
+      name: "Workflows from observation",
+      nameLines: ["Workflows from", "observation"],
       colName: ["Workflows", "from", "observation"],
       probe: "The cold-start run",
       probeLines: ["The cold-start run"],
@@ -931,22 +931,28 @@ function buildAll(only) {
     const exps = E.filter((e) => e.layer === li);
     const title = `Layer ${L.number}, ${L.name}: ${L.descriptor.toLowerCase()}`;
     const desc = `Where the ${L.name} layer sits among the three layers, and the experiments it carries: ${exps.map((e) => `experiment ${e.n}, ${e.name}, tested with ${e.probe.toLowerCase()}`).join("; ")}.`;
-    add("layer", `layer-${L.id}`, "wide", "ink", (p) => ledeWide(p, li), title, desc);
-    add("layer", `layer-${L.id}`, "narrow", "ink", (p) => ledeNarrow(p, li), title, desc);
+    for (const themeName of only ? [only] : ["ink", "cream"]) {
+      add("layer", `layer-${L.id}`, "wide", themeName, (p) => ledeWide(p, li), title, desc);
+      add("layer", `layer-${L.id}`, "narrow", themeName, (p) => ledeNarrow(p, li), title, desc);
+    }
   });
 
   E.forEach((e) => {
     const L = LABELS.layers[e.layer];
     const title = `Experiment ${e.n}, ${e.name}`;
     const desc = `Experiment ${e.n} of 7, in the ${L.name} layer. Failure pattern: ${e.failure.join(" ")} ${e.probe}: ${e.procedure.join(" ")} Passing the bar: ${e.good.join(" ")}`;
-    add("experiment", `experiment-${e.n}`, "wide", "ink", (p) => detailWide(p, e), title, desc);
-    add("experiment", `experiment-${e.n}`, "narrow", "ink", (p) => detailNarrow(p, e), title, desc);
+    for (const themeName of only ? [only] : ["ink", "cream"]) {
+      add("experiment", `experiment-${e.n}`, "wide", themeName, (p) => detailWide(p, e), title, desc);
+      add("experiment", `experiment-${e.n}`, "narrow", themeName, (p) => detailNarrow(p, e), title, desc);
+    }
   });
 
   const syTitle = "The whole guide as one loop: three layers, seven experiments, one feedback path";
   const syDesc = `Process order runs through seven experiments in three layers: ${E.map((e) => `${e.n} ${e.name} (${e.probe.toLowerCase()})`).join(", ")}. Experiment 7 closes the loop: a wrong tradeoff points back at experiment 1, an invented relationship at 3, noise-chasing at 4, a rescue at 5 and an incoherent chain at 6.`;
-  add("systems", "systems", "wide", "ink", systemsWide, syTitle, syDesc);
-  add("systems", "systems", "narrow", "ink", systemsNarrow, syTitle, syDesc);
+  for (const themeName of only ? [only] : ["ink", "cream"]) {
+    add("systems", "systems", "wide", themeName, systemsWide, syTitle, syDesc);
+    add("systems", "systems", "narrow", themeName, systemsNarrow, syTitle, syDesc);
+  }
   return files;
 }
 

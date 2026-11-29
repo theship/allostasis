@@ -3,6 +3,7 @@ import Link from "next/link";
 import siteCopy from "@/content/copy";
 import LayerCard from "@/components/LayerCard";
 import OfferCards from "@/components/OfferCards";
+import FieldGuideFigure from "@/components/FieldGuideFigure";
 
 const SITE_URL = "https://allostasis.ai";
 // The dateline fields may be commented out in copy.ts; their surfaces render
@@ -118,11 +119,15 @@ export default function AgentReadinessPage() {
           {g.layersIntro.body}
         </p>
 
+        <FieldGuideFigure slug="overview" className="mt-12" />
+
         <div className="mt-16 space-y-16">
           {g.layers.map((layer) => (
             <LayerCard key={layer.number} layer={layer} />
           ))}
         </div>
+
+        <FieldGuideFigure slug="systems" className="mt-16" />
       </section>
 
       {/* ---------- Mid-page CTA band (quiet: one line + button) ---------- */}

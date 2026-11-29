@@ -1,4 +1,5 @@
 import type { Experiment, Layer, LayerBlock } from "@/content/copy";
+import FieldGuideFigure from "@/components/FieldGuideFigure";
 
 /**
  * A Field Guide layer (one of three) and the experiments it carries.
@@ -61,6 +62,7 @@ function ExperimentCard({ experiment }: { experiment: Experiment }) {
       <SubBlock block={experiment.failurePattern} />
       <SubBlock block={experiment.procedure} variant="procedure" />
       <SubBlock block={experiment.good} />
+      <FieldGuideFigure slug={`experiment-${experiment.number}`} className="mt-8" />
     </section>
   );
 }
@@ -85,6 +87,8 @@ export default function LayerCard({ layer }: { layer: Layer }) {
       <p className="mt-6 max-w-measure font-body text-lg leading-relaxed text-paper-200">
         {layer.intro}
       </p>
+
+      <FieldGuideFigure slug={`layer-${layer.id}`} className="mt-8" />
 
       <div className="mt-10 space-y-10 md:pl-6">
         {layer.experiments.map((experiment) => (
