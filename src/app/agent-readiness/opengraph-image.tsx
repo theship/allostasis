@@ -5,7 +5,8 @@ import { markDataUri } from "../og-mark";
 // Route-specific OG card for the Field Guide (spec §7). Reuses the site-wide
 // template approach; text is the guide title + "Field Guide · Allostasis".
 // NOTE: uses ImageResponse's built-in font rather than the Fraunces display
-// face — good enough for the card; revisit if a Fraunces OG is wanted. // TODO
+// face — good enough for the card.
+// TODO(agent, P3): render the OG card in Fraunces if a branded face is wanted.
 
 export const alt = `${siteCopy.fieldGuide.title} — Field Guide · Allostasis`;
 export const size = { width: 1200, height: 630 };

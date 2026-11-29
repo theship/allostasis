@@ -78,7 +78,7 @@ export const offers = [
     name: "The Agent-Readiness Audit",
     body:
       "A fixed-scope, fixed-price diagnostic. You get: a scored map of all three layers against our rubric; the term diff run across your actual systems, with every divergence documented; a rescue-count baseline on named workflows; a map of which steps in those workflows are deterministic and currently left to agent judgment; and three data contracts your leadership needs to ratify to unblock the program. The fastest way to know where you stand.",
-    // TODO(operator): add duration ("N weeks") to this meta line when decided — do not invent.
+    // TODO(operator, P2): add duration ("N weeks") to this meta line when decided — do not invent.
     meta: "Fixed scope, fixed price",
   },
   {
@@ -220,8 +220,6 @@ export const fieldGuide = {
       name: "Content: the information your agent actually needs",
       tagline:
         "The data objects you expose to an agent: declarations, interfaces and contracts, and human-qualified vocabulary.",
-      // TODO(operator): layer intro seeded from the retired group headings and
-      // layer copy — rewrite in your own words.
       intro:
         "Two kinds of meaning have to survive the pipeline: what your terms denote and how decisions are made. Miss the first and agents reason like a generic company. Miss the second and they reason precisely about entities that don't quite exist.",
       experiments: [
@@ -275,7 +273,7 @@ export const fieldGuide = {
       name: "Domain of interest",
       tagline:
         "A dynamic knowledge graph that bounds what your agents may investigate.",
-      // TODO(operator): layer intro seeded from the retired group headings and
+      // TODO(operator, P2): layer intro seeded from the retired group headings and
       // layer copy — rewrite in your own words.
       intro:
         "Content fixes what your terms mean. This layer fixes how they relate, and how far an agent may roam.",
@@ -311,7 +309,7 @@ export const fieldGuide = {
       name: "Operations",
       tagline:
         "An instrumented, auditable process.",
-      // TODO(operator): layer intro seeded from the retired group headings and
+      // TODO(operator, P2): layer intro seeded from the retired group headings and
       // layer copy — rewrite in your own words.
       intro:
         "What runs as machinery rather than judgment, what the documented workflow actually is, who owns the call, and how you know any of it is working. These look like engineering choices, but they are human-auditable properties of your organization. An org can fail every one of them before a single agent is deployed.",
@@ -422,7 +420,7 @@ export const fieldGuide = {
     heading: "The honest problem",
     paragraphs: [
       "Agent-readiness has no mature measurement standard. The benchmarks the field publishes measure model capability, not organizational legibility. No public benchmark tells you whether your company, specifically, can be read. The semantic-platform vendors are right about the problem and sell tooling for the last 20% of it. The other 80% has no product category: the ontology, the governed vocabulary, the reasoning carried into objects, the boundaries and ownership the middle layers describe. That is why it has no owner inside most org charts.",
-      // TODO(operator): optional strengthening citation on AI-program measurement
+      // TODO(operator, P3): optional strengthening citation on AI-program measurement
       // immaturity (verify current McKinsey State of AI ROI-measurement figures before
       // citing). Section ships fine without it.
       "We don't claim a certification that doesn't exist. We measure direction of change on the seven experiments above, and we show our work: the rubric is part of the audit deliverable. And clients keep the rubric.",

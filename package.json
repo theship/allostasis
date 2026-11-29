@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",
+    "todos": "node scripts/build-todo-md.mjs",
     "test": "playwright test"
   },
   "dependencies": {

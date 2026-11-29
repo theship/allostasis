@@ -68,7 +68,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* TODO: Proof/Results section — add when first case study lands */}
+      {/* TODO(operator, P3): Proof/Results section — add when first case study lands */}
 
       {/* ---------- How we engage (shared offers) ---------- */}
       <section id="engage" className="border-t border-ink-800 px-6 py-20 md:px-10 md:py-28">

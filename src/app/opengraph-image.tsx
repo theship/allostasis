@@ -4,7 +4,8 @@ import { markDataUri } from "./og-mark";
 // On-brand static OG template applied site-wide (also used as the Twitter image
 // fallback). Per-route variants can be added later; spec §6 permits one template.
 // NOTE: uses ImageResponse's built-in font rather than the site display face —
-// good enough for the card; revisit if a Fraunces OG is wanted later. // TODO
+// good enough for the card.
+// TODO(agent, P3): render the OG card in Fraunces if a branded face is wanted.
 
 export const alt =
   "Allostasis — an agent with a vision performs better";

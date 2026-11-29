@@ -240,3 +240,14 @@ Done means:
 10. **`docs/` updated, versioned, and pruned.** Update `docs/ARCHITECTURE_DEVELOPMENT.md` to reflect the new information architecture (the eight→three route consolidation, the 301 redirects, the external Writing/Point-of-View links, and the `copy.ts` content model), and refresh the `docs/` index/README. **Archive rather than delete** anything now superseded — move stale route/architecture notes into `archive/` (or mark them clearly as superseded) so history is preserved. Record the change with a dated changelog/version entry, and update `docs/EMAIL_SETUP.md` / `docs/VERCEL-DEPLOYMENT-PLAN.md` only if the contact route or routing/redirects actually changed their steps.
 
 Provide, at handoff: the dev command (`npm run dev`), the build command, the external link targets in `copy.ts`, and a short list of any unresolved TODOs.
+
+## TODO policy
+
+Open items are annotated in the source as `TODO(owner, P#): …` and compiled into
+[`docs/TODO.md`](TODO.md) by `npm run todos` (`scripts/build-todo-md.mjs`); the
+register is generated — edit the annotations, not the table. Owners: `operator`
+means blocked on Julee's facts or judgment (agents must not invent the value);
+`agent` means implementation debt, triaged per release. Priorities: P1 blocks
+the next deploy, P2 should land this release cycle, P3 is opportunistic.
+Acceptance criterion at every release: no TODO text surfaces in rendered
+output, and every page reads as complete without the pending item.
