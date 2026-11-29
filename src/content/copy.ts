@@ -54,7 +54,7 @@ export const meta = {
       title:
         "Allostasis · Agent-readiness for organizations that run agents on themselves",
       description:
-        "Where your data objects don't carry your vision, agents guess. We find the vision gap and close it. Read the Field Guide: three layers, seven experiments.",
+        "For CTOs, platform leads, and founders running AI agents on their own org: where your data objects don't carry your vision, agents guess. We close that gap.",
     },
     about: {
       title: "About Julee Burdekin · Allostasis",
@@ -77,22 +77,22 @@ export const offers = [
     kicker: "01 · DIAGNOSTIC",
     name: "The Agent-Readiness Audit",
     body:
-      "A fixed-scope, fixed-price diagnostic. You get: a scored map of all three layers against our rubric (which you keep); the ten-term diff run across your actual systems, with every divergence documented; a rescue-count baseline on named workflows; a map of which steps in those workflows are deterministic and currently left to agent judgment; and three data contracts your leadership needs to ratify to unblock the program. The fastest way to know where you stand.",
+      "A fixed-scope, fixed-price diagnostic. You get: a scored map of all three layers against our rubric; the term diff run across your actual systems, with every divergence documented; a rescue-count baseline on named workflows; a map of which steps in those workflows are deterministic and currently left to agent judgment; and three data contracts your leadership needs to ratify to unblock the program. The fastest way to know where you stand.",
     // TODO(operator): add duration ("N weeks") to this meta line when decided — do not invent.
     meta: "Fixed scope, fixed price",
   },
   {
     kicker: "02 · BUILD",
-    name: "The Semantic Architecture Engagement",
+    name: "The Legibility Build",
     body:
-      "A defined project to close the gaps the audit found: principles written to be cited, the vocabulary contracted and the domain model ratified as a control surface for agent reasoning, the deterministic boundary drawn and encoded as machinery, workflows rebuilt as execution surfaces from observed runs, and judgment ownership made explicit in the architecture. It integrates with whatever platform you run, and your team owns it after we leave. The project is scoped from the audit, and we bring in senior specialists as the work requires.",
+      "A defined project to close the gaps the audit found: principles written to be cited, the vocabulary contracted and the domain model ratified and kept live as a control surface for agent reasoning, the deterministic boundary drawn and encoded as machinery, workflows rebuilt as execution surfaces from observed runs, and judgment ownership made explicit in the architecture. It integrates with whatever platform you run, and your team owns it after we leave. The project is scoped from the audit, and we bring in senior specialists as the work requires.",
     meta: "Defined project, scoped from the audit",
   },
   {
     kicker: "03 · RETAINER",
     name: "Fractional Knowledge Engineering",
     body:
-      "Ongoing senior partnership for organizations scaling agent use, where the semantic layer needs continuous architecture, governance, and evals. Not a one-time fix. Monthly retainer, with quarterly leadership briefings that translate rescue counts and consistency metrics into P&L language.",
+      "Ongoing senior partnership for organizations scaling agent use, where the living ontology needs continuous architecture, governance, and evals.",
     meta: "Monthly retainer",
   },
 ];
@@ -103,7 +103,7 @@ export const home = {
   hero: {
     headline: "An agent with a vision performs better",
     subhead:
-      "For CTOs, platform leads, and founders deploying AI agents against their own organization: every agent builds its picture of how you work from the data objects it can reach. Where those objects don't carry your vision, the agent fills the gap with a confident guess, at scale. We map where your vision is leaking out of the objects your agents read, and what it takes to close the gap.",
+      "Every agent builds a picture of how your organization works from the data objects it can reach. Where those objects don't carry your vision, the agent fills the gap with confident guesses, at scale. We map where your vision is leaking out of the objects your agents read, and what it takes to close the gap.",
     primaryCta: { label: cta.fieldGuideLabel, href: routes.fieldGuide },
     secondaryCta: { label: cta.primaryLabel, href: routes.contact },
   },
@@ -111,12 +111,12 @@ export const home = {
   thesis: {
     heading: "The vision gap",
     paragraphs: [
-      "Everything valuable in your company begins as leadership vision, and realizing it generates data objects all over the org — specs, code, pipelines, CRM records, support threads. Almost none of those objects were designed to carry the vision that produced them, so they drift: the same entity named three ways, definitions current in one system and stale in another, reasoning that lives in someone's head while the object records only the steps.",
-      "Humans absorb drifts in judgment. Agents can't. They act on the objects literally, at scale, and carry every ambiguity into every task downstream. We call the distance between what leadership means and what the objects say the vision gap. Closing it is architecture work, not transcription work. And it's the part of agent-readiness no one in the org chart currently owns.",
-      "The full argument — three layers in process order, with seven experiments you can run on your own organization this week — is in the Field Guide.",
+      "Everything valuable in your company begins as leadership vision. Bringing that vision to life generates data all over the org: specs, code, pipelines, CRM records, internal messages, support threads. Almost none of that data were designed to carry the vision along: the same entity is named three ways, definitions go stale at different rates in different systems, reasoning stays in someone's head while only the procedural steps are recorded. The data drift away from the original intent.",
+      "Humans absorb drifts in judgment. Agents can't. They act on the data objects literally, at scale, and carry ambiguity downstream into further reasoning and tasks. We call the distance between what leadership means and what the objects say the vision gap. Closing it is architecture work, not transcription work. And it's the part of agent-readiness that no one in the org chart currently owns.",
+      "Use the Field Guide tests this week to find where in your own organization you're confusing your agents.",
     ],
     link: {
-      label: "Read: How Much of Your Vision Can Your Agents Actually See?",
+      label: "Read: How to Confuse Your Agents",
       href: routes.fieldGuide,
     },
   },
@@ -126,9 +126,9 @@ export const home = {
   },
 
   closingCta: {
-    heading: "Find out how much of your vision your agents can actually see.",
+    heading: "Find out how much of your vision your agents read.",
     body:
-      "The audit is fixed-scope and fixed-price, and tells you exactly where your agents are guessing — and what it's costing you.",
+      "We run a fixed-scope and fixed-price audit similar to the tests in the Field Guide, and tell you where your agents are guessing.",
     cta: { label: cta.primaryLabel, href: routes.contact },
   },
 };
@@ -171,49 +171,44 @@ export type Layer = {
 export const fieldGuide = {
   meta: {
     title:
-      "Organizational Legibility: Three Layers, Seven Experiments · Agent-Readiness Field Guide · Allostasis",
+      "How to Confuse Your Agents",
     description:
-      "A working reference on where agent context comes from, where it breaks, and how to test for it. Three layers, seven experiments you can run in-house.",
-    ogTitle: "Organizational legibility: three layers, seven experiments",
+      "Organizational-legibility experiments you can run in-house: where agent assumptions come from, where context breaks, and how to test for it.",
+    ogTitle: "How to Confuse Your Agents: Organizational Legibility Experiments",
     ogDescription: "Field Guide · Allostasis",
   },
 
   kicker: "Field Guide",
-  title: "Organizational legibility: three layers, seven experiments",
+  title: "How to Confuse Your Agents",
   subtitle:
-    "A working reference on where agent context comes from, where it breaks, and how to test for the breaks. Every experiment here runs in-house, with the tools and access you already have.",
+    "Can your agents read your organization? Where does legibility fail? Let's test for some weak areas: where generative agents might elaborate on an organization that simply isn't yours. You can run every experiment here in-house, with the tools and access you already have.",
 
   // Maintained by hand; bump on edits. `updatedISO` backs the JSON-LD dateModified.
-  updated: "November 2026",
-  updatedISO: "2026-11-10",
+  // updated: "November 2026",
+  updatedISO: "2026-11-29",
   // Computed from the guide's body copy (~2,500 words @ 225wpm); recompute on edits.
-  readingTimeMinutes: 11,
+  // readingTimeMinutes: 11,
 
   opening: {
     paragraphs: [
-      "You've deployed agents. The model is state-of-the-art, the orchestration is competent, the demos are good. Then the agent makes a decision nobody on the team would make. Before filing it under hallucination or harness failure, consider a third explanation: the decision was correct for the organization described in the objects the agent could reach. That organization just isn't yours.",
-      // TODO(operator): opening stat. When you have ONE verified citation (MIT NANDA
-      // pilot-failure figures, METR agent-reliability findings, or agents.md/llms.txt
-      // adoption as a field signal), insert it as its own sentence at the end of this
-      // paragraph, cited by source name. Do not insert anything unverified.
-      "An agent builds its picture of your company from data objects: schemas, records, code, docs, tickets, half-written conventions. Where those objects are thin or contradictory, it doesn't stop to ask. It fills the gap with a statistically plausible guess. The guess compounds through every task downstream. This guide covers where that gap comes from, how to measure it, and what closing it actually consists of.",
+      "An agent builds its picture of your company from data objects: schemas, records, code, docs, tickets, half-written conventions. Where those objects are thin or contradictory, it may not stop to ask. It fills the gap with a statistically plausible guess. The guess compounds downstream. This guide covers where that gap comes from, how to measure it, and what closing it actually consists of.",
     ],
   },
 
   reframe: {
-    heading: "Agent-readiness is not a documentation problem.",
+    heading: "Agent-readiness is not a prompting problem.",
     paragraphs: [
-      "The instinct when an agent fails is to write more documentation. It's the wrong instinct, and it's why \"we documented everything and the agent still guesses\" is such a common report.",
-      "Everything load-bearing in a company starts as somebody's model: a founder's thesis, a product lead's read on the customer. Executing on that model generates data objects all over the org, and almost none of them were designed to carry the reasoning that produced them. So the objects drift: the same entity named three ways, a definition current in one system and stale in another, the rationale for a workflow living in someone's head while the object records only the steps.",
-      "Humans absorb drifts in judgment. We ask a colleague, read the room, find that spreadsheet. Agents act on the objects literally, at scale. Drift that used to cost onboarding time and support tickets now costs wrong decisions made confidently. And splitting the work across multiple agents makes it worse, not better: every handoff is a place context dies.",
-      "We call the distance between what leadership means and what the objects say the vision gap. Agent-readiness is the work of closing it: architecture work, not transcription work. That distinction drives everything that follows.",
+      "\"We documented everything and the agent still guesses\" is such a common report.",
+      "Humans execute based on the world they perceive and on the information they have access to. Their execution begins with someone's vision: a founder's thesis, a product lead's read on the customer. Execution on that vision generates work product. But it also produces artifacts all over the org that were most likely not designed to carry the vision that inspired them. So foundational meaning drifts: the same entity is named different ways, a definition current in one system is stale in another, someone's rationale for a workflow is stuck in their head while they record only the operational procedures.",
+      "Discovering the difference between data and vision takes forensics. Humans' agility allows them to absorb the delta between an ocean of data and a foundational vision. How do AI agents handle the gap? They can burrow deep into the data pool. But it's stunning how literally they act against their assumed knowledge. As they iterate, create their own artifacts and hand them off, foundational context dies. And because agents are scaling capacity, the consequences can be catastrophic.",
+      "We call the distance between what leadership means and what the data say the vision gap. Agent-readiness is the work of closing it: architecture work, not transcription work. That distinction drives everything that follows.",
     ],
   },
 
   layersIntro: {
     heading: "Three layers, in process order with seven experiments",
     body:
-      "An agent-ready organization is built in process order: first the content agents read, then the domain of interest you bound them to, then the operations that prove the rest is working. Each layer below carries its own experiments, and each experiment has a failure pattern, a procedure, and Passing the bar. None of them needs new tooling; run all seven and you'll have an honest map of where you stand.",
+      "An agent-ready organization is built in order of process: you give the agents content, then you bind them to constraints, then you test the output. Each layer below carries its own experiments. Each experiment has a failure pattern, a procedure, and what \"Passing the bar\" looks like. Run all seven without specialized tooling to get an honest map of where you stand.",
   },
 
   // Exactly 3 layers, in process order. Experiments are numbered 1-7 across
@@ -222,23 +217,23 @@ export const fieldGuide = {
     {
       id: "content",
       number: "01",
-      name: "Content",
+      name: "Content: the information your agent actually needs",
       tagline:
-        "The objects you expose to an agent: declarations, interfaces and contracts, and human-qualified vocabulary.",
+        "The data objects you expose to an agent: declarations, interfaces and contracts, and human-qualified vocabulary.",
       // TODO(operator): layer intro seeded from the retired group headings and
       // layer copy — rewrite in your own words.
       intro:
-        "These are the objects an agent can actually read, and the program it builds from them is assembled out of declarations, constraints, and qualifiers. Two kinds of meaning have to survive the trip: how your leadership decides, and what your terms denote. Miss the first and agents reason like a generic company. Miss the second and they reason precisely about entities that don't quite exist.",
+        "Two kinds of meaning have to survive the pipeline: what your terms denote and how decisions are made. Miss the first and agents reason like a generic company. Miss the second and they reason precisely about entities that don't quite exist.",
       experiments: [
         {
           number: "1",
           name: "Vision & principles",
           intro:
-            "Every organization runs on a set of positions its leadership treats as settled: what to optimize, what to refuse, which tradeoffs are already decided. Very little of that is usually written anywhere an agent can retrieve it. When an agent hits a genuine tradeoff, it should be reasoning from your positions not from the median opinion of its training data.",
+            "Every organization runs on a set of positions its leadership treats as settled: what to optimize, what to refuse, which tradeoffs are already decided. Very little of that is usually written anywhere an agent can retrieve it. When an agent hits a genuine tradeoff, it should be reasoning from your positions, not from the median opinion of its training data.",
           failurePattern: {
             label: "Failure pattern",
             body:
-              "The vision exists in pitch decks, all-hands recordings, and the founder's head. The agent consumes all of it and flattens it into probability mass. So when it hits a real tradeoff, the resolution is the internet's average answer, not yours.",
+              "The vision exists in comms channels, in pitch decks, and all-hands recordings. The agent consumes all of it and flattens it into a probability mass. So when it hits a real tradeoff, if the vision is stuck in the visionary's head, the resolution is the internet's average answer, not yours.",
           },
           procedure: {
             label: "The tradeoff probe",
@@ -255,7 +250,7 @@ export const fieldGuide = {
           number: "2",
           name: "Vocabulary & contracts",
           intro:
-            "Your organization has almost certainly stated everything an agent needs. The problem is that each fact is stated five times, in four places, and three of those are stale. Humans route around this on social signal: ask in the channel, someone points at the real source, the group self-corrects in thirty seconds. An agent retrieves what ranks well. What ranks well is often what was written most confidently, longest ago.",
+            "Your organization has almost certainly stated everything an agent needs. The problem is that each fact is stated five times, in four places, and three of those are stale. Humans route around this on social signals: ask in the channel, someone points at the real source, the group self-corrects in thirty seconds. An agent retrieves what ranks well. What ranks well is often what was written most confidently, longest ago.",
           failurePattern: {
             label: "Failure pattern",
             body:
@@ -269,7 +264,7 @@ export const fieldGuide = {
           good: {
             label: "Passing the bar",
             body:
-              "Data contracts: explicit, owned, versioned agreements about what an object means and guarantees, between the team that produces it and the teams that consume it. Enforce it at the object, not on a wiki page.",
+              "Data contracts: explicit, owned, versioned agreements about what an object means and guarantees, between the team that produces it and the teams that consume it. Enforce them at the object, not on a wiki page.",
           },
         },
       ],
@@ -346,9 +341,9 @@ export const fieldGuide = {
         },
         {
           number: "5",
-          name: "Workflows from observation, not the org chart",
+          name: "Workflows from observation",
           tagline:
-            "The documented workflow describes what the work actually is not who used to do it.",
+            "The documented workflow describes what the work actually is, not who used to do it.",
           intro:
             "There's at least one person in your org whose undocumented knowledge is what keeps a process running, and that knowledge is real. But there's a trap in transcribing it directly. The workflow a human runs is shaped by human role boundaries. A pipeline that mimics those roles inherits their seams. Context dies in the handoff. The durable property to audit is whether your documented workflows were ever validated against observation. Did anyone watch the work being attempted by a capable person outside the group, or by an agent? Is the wiki org-chart folklore?",
           failurePattern: {
@@ -482,55 +477,15 @@ export const about = {
 export const contact = {
   headline: "See where your systems disagree.",
   intro:
-    "Tell us about your AI project and where it is going wrong. The answers that do not match. The pilot that stalled. The number Finance and Sales cannot agree on. The audit is a fixed-scope engagement, and this is the first step toward it.",
+    "Tell us about your AI project and where it is going wrong. Or let's connect just to chat about how you'd like to see your next project develop.",
   form: {
     fields: {
       name: { label: "Name", placeholder: "Your name", required: true },
       email: { label: "Email", placeholder: "you@company.com", required: true },
       phone: { label: "Phone", placeholder: "Optional", required: false },
-      company: { label: "Company", placeholder: "Company name", required: true },
+      company: { label: "Company", placeholder: "Company name", required: false },
       role: { label: "Role", placeholder: "Your role", required: false },
-      challenge: {
-        label: "Primary Challenge",
-        placeholder: "Select a challenge",
-        required: true,
-        options: [
-          { value: "inconsistent-answers", label: "Agents give inconsistent or wrong answers" },
-          { value: "stalled-pilot", label: "A pilot stalled or failed in production" },
-          { value: "conflicting-definitions", label: "Conflicting definitions across systems (e.g. Finance vs Sales)" },
-          { value: "getting-started", label: "Don't know where to start getting objects agent-ready" },
-          { value: "tool-selection", label: "Choosing a semantic layer or data catalog" },
-          { value: "scaling", label: "Scaling agent use across the business" },
-          { value: "other", label: "Other" },
-        ],
-      },
-      timeline: {
-        label: "Timeline",
-        placeholder: "Select timeline",
-        options: [
-          { value: "immediate", label: "Immediate (< 1 month)" },
-          { value: "quarter", label: "This quarter" },
-          { value: "half-year", label: "Next 6 months" },
-          { value: "year", label: "This year" },
-          { value: "planning", label: "Planning stage" },
-        ],
-      },
-      budget: {
-        label: "Budget Range",
-        placeholder: "Select budget",
-        options: [
-          { value: "< 50k", label: "Less than $50k" },
-          { value: "50-100k", label: "$50k - $100k" },
-          { value: "100-250k", label: "$100k - $250k" },
-          { value: "250k+", label: "$250k+" },
-          { value: "tbd", label: "To be determined" },
-        ],
-      },
-      details: {
-        label: "Project Details",
-        placeholder:
-          "Tell us about the agents you're running, the decisions that surprised you, and what you're aiming for...",
-      },
+
     },
     submitButton: cta.auditShortLabel,
     requiredNote: "* Required fields",
@@ -538,7 +493,7 @@ export const contact = {
   success: {
     title: "Request received",
     message:
-      "Thanks. Your request has been submitted. I'll review it and get back to you, usually within 24–48 hours.",
+      "Thanks for reaching out. I'll review it and get back to you, usually within 24–48 hours.",
     emailNote: "📧 A confirmation email has been sent to your address.",
   },
   error: {
