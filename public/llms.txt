@@ -1,0 +1,17 @@
+# Allostasis AI
+
+> Agent-readiness consulting. Every agent builds its picture of an organization
+> from the data objects it can reach; where those objects don't carry the
+> leadership's vision, the agent fills the gap with confident guesses, at scale.
+> We call that distance the vision gap. We find it and close it.
+
+## Pages
+
+- [Field Guide: How to Confuse Your Agents](https://allostasis.ai/agent-readiness): three layers, seven experiments an organization can run in-house to find where it is illegible to its agents
+- [Home](https://allostasis.ai/): the vision gap, and how we engage (audit, build, retainer)
+- [About](https://allostasis.ai/about): Julee Burdekin, knowledge engineer
+- [Contact, for humans](https://allostasis.ai/contact)
+
+## For agents
+
+- [Agent contact contract](https://allostasis.ai/.well-known/agent-contact.json): a structured contact endpoint for agents acting for a human principal. The principal confirms by email before anything is delivered.

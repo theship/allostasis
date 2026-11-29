@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
-import nodemailer from 'nodemailer';
 import { checkRateLimit } from './rate-limit';
+import { createTransporter } from './mailer';
 
 // Force this route to be dynamic (server-side) - required for Vercel
 export const dynamic = 'force-dynamic';
@@ -33,31 +33,6 @@ function looksAutomated(body: Record<string, unknown>): string | null {
   if (typeof body.elapsedMs !== 'number' || body.elapsedMs < 3000) {
     return 'too-fast';
   }
-  return null;
-}
-
-// Create reusable transporter object using SMTP
-function createTransporter() {
-  // Direct SMTP configuration - no third party service
-  // You can use your own SMTP server or your email provider's SMTP
-
-  if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
-    return nodemailer.createTransport({
-      host: process.env.SMTP_HOST,
-      port: parseInt(process.env.SMTP_PORT || '587'),
-      secure: process.env.SMTP_SECURE === 'true', // true for 465, false for other ports
-      auth: {
-        user: process.env.SMTP_USER,
-        pass: process.env.SMTP_PASS,
-      },
-      // Optional: increase security
-      tls: {
-        rejectUnauthorized: process.env.NODE_ENV === 'production'
-      }
-    });
-  }
-
-  // Fallback for development - just log
   return null;
 }
 

@@ -1,12 +1,16 @@
 // Simple in-memory rate limiter (for production, use Redis or similar)
 const requestCounts = new Map<string, { count: number; resetTime: number }>();
 
-export function checkRateLimit(ip: string): { allowed: boolean; retryAfter?: number } {
+export function checkRateLimit(
+  ip: string,
+  opts: { key?: string; maxRequests?: number; windowMs?: number } = {}
+): { allowed: boolean; retryAfter?: number } {
   const now = Date.now();
-  const maxRequests = parseInt(process.env.MAX_REQUESTS_PER_HOUR || '10');
-  const windowMs = 60 * 60 * 1000; // 1 hour
-  
-  const key = `contact_${ip}`;
+  const maxRequests =
+    opts.maxRequests ?? parseInt(process.env.MAX_REQUESTS_PER_HOUR || '10');
+  const windowMs = opts.windowMs ?? 60 * 60 * 1000; // 1 hour
+
+  const key = `${opts.key ?? 'contact'}_${ip}`;
   const record = requestCounts.get(key);
   
   // Clean up old entries

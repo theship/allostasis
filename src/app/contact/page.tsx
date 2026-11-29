@@ -44,6 +44,13 @@ export default function ContactPage() {
         <div className="mt-12">
           <ContactForm />
         </div>
+
+        <p className="mt-10 font-mono text-xs uppercase tracking-[0.18em] text-paper-500">
+          {c.agents.prompt}{" "}
+          <a href={c.agents.href} className="link-accent normal-case tracking-normal font-sans text-sm">
+            {c.agents.linkLabel} →
+          </a>
+        </p>
       </div>
     </section>
   );

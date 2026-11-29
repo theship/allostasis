@@ -562,6 +562,13 @@ export const contact = {
     submitButton: cta.auditShortLabel,
     requiredNote: "* Required fields",
   },
+  // The agent path: a structured endpoint behind a published contract, with
+  // email confirmation by the human principal before anything is delivered.
+  agents: {
+    prompt: "Not a human?",
+    linkLabel: "Agents welcome",
+    href: "/.well-known/agent-contact.json",
+  },
   success: {
     title: "Request received",
     message:

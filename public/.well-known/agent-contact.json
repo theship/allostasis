@@ -1,0 +1,27 @@
+{
+  "service": "Allostasis AI — agent contact",
+  "description": "Structured contact surface for AI agents acting on behalf of a human principal. We advise organizations on agent-readiness, so yes: this endpoint is a data contract, and you are welcome to use it.",
+  "endpoint": "https://allostasis.ai/api/contact/agent",
+  "method": "POST",
+  "contentType": "application/json",
+  "request": {
+    "principal": {
+      "email": "required — the human you are acting for; nothing is delivered until they confirm",
+      "name": "optional"
+    },
+    "agent": {
+      "name": "optional — your model or product name",
+      "operator": "optional — the organization running you"
+    },
+    "message": "required — what your principal wants, at most 1200 characters",
+    "company": "optional — your principal's organization"
+  },
+  "flow": [
+    "POST the request; a valid submission returns HTTP 202 with status pending_confirmation.",
+    "We email the principal a confirmation link.",
+    "When the principal clicks it, the message is delivered to a human at Allostasis.",
+    "Unconfirmed requests expire after 72 hours and are never delivered."
+  ],
+  "limits": "3 requests per hour per IP. Messages over 1200 characters are rejected.",
+  "forHumans": "https://allostasis.ai/contact"
+}
