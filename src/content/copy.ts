@@ -201,8 +201,8 @@ export const fieldGuide = {
   // Maintained by hand; bump on edits. `updatedISO` backs the JSON-LD dateModified.
   // updated: "November 2026",
   updatedISO: "2026-11-29",
-  // Computed from the guide's body copy (~2,500 words @ 225wpm); recompute on edits.
-  // readingTimeMinutes: 11,
+  // Computed from the guide's rendered body (~3,000 words @ 225wpm); recompute on edits.
+  // readingTimeMinutes: 13,
 
   opening: {
     paragraphs: [
