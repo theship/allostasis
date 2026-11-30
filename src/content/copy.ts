@@ -223,7 +223,7 @@ export const fieldGuide = {
   layersIntro: {
     heading: "Three layers, in process order with seven experiments",
     body:
-      "An agent-ready organization is built in order of process: you give the agents content, then you bind them to constraints, then you test the output. Each layer below carries its own experiments. Each experiment has a failure pattern, a procedure, and what \"Passing the bar\" looks like. Run all seven without specialized tooling to get an honest map of where you stand.",
+      "An agent-ready organization is built in order of process: you give the agents content, then you bind them to constraints, then you test the output. Each layer below carries its own experiments. Each experiment has a failure pattern, a procedure, and what \"Passing the bar\" looks like. Run all seven without specialized tooling to get a working map of where you stand.",
   },
 
   // Exactly 3 layers, in process order. Experiments are numbered 1-7 across
@@ -431,7 +431,7 @@ export const fieldGuide = {
     href: routes.contact,
   },
 
-  honestProblem: {
+  movingTarget: {
     heading: "Aiming for a moving target",
     paragraphs: [
       "Agent-readiness has no mature measurement standard. The benchmarks the field publishes measure model capability, not organizational legibility. No public benchmark tells you whether your company, specifically, can be read. The semantic-platform vendors are right about the problem and sell tooling for the last 20% of it. The other 80% has no product category: the ontology, the governed vocabulary, the reasoning carried into objects, the boundaries and ownership the middle layers describe. That is why it has no owner inside most org charts.",
