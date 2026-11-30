@@ -21,7 +21,7 @@ SMTP_SECURE=false
 SMTP_USER=your.email@gmail.com
 SMTP_PASS=your-16-char-app-password
 SMTP_FROM=your.email@gmail.com
-SMTP_TO=julee@allostasis.ai
+SMTP_TO=info@allostasis.ai
 ```
 
 4. **Restart the dev server**
@@ -32,7 +32,7 @@ npm run dev
 5. **Test the form**
    - Submit a form at http://localhost:3000/contact
    - You'll receive a confirmation email at the address you provide
-   - Admin notification goes to julee@allostasis.ai
+   - Admin notification goes to info@allostasis.ai
 
 ## Option 2: Use a Test Email Service
 
@@ -48,7 +48,7 @@ SMTP_PORT=2525
 SMTP_USER=your-mailtrap-username
 SMTP_PASS=your-mailtrap-password
 SMTP_FROM=noreply@allostasis.ai
-SMTP_TO=julee@allostasis.ai
+SMTP_TO=info@allostasis.ai
 ```
 
 Mailtrap captures all emails in a test inbox - they don't actually get delivered, but you can see them in the Mailtrap dashboard.
@@ -59,7 +59,7 @@ When SMTP is properly configured:
 
 1. **User submits form**
 2. **Two emails are sent:**
-   - **To Admin (julee@allostasis.ai):**
+   - **To Admin (info@allostasis.ai):**
      - Subject: "Architecture Intro Request from [Name]"
      - Contains full form details and JSON data
      - Reply-to set to user's email

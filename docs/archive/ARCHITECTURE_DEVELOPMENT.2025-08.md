@@ -129,7 +129,7 @@ SMTP_PORT=587
 SMTP_USER=your-email@domain.com
 SMTP_PASS=your-app-password
 SMTP_FROM=noreply@allostasis.ai
-SMTP_TO=julee@allostasis.ai
+SMTP_TO=info@allostasis.ai
 ```
 
 ## 🛠 Technical Stack
@@ -188,7 +188,7 @@ npm test          # Run tests
 ## 📋 Future Enhancements
 
 ### Email System
-- **Configure noreply@ group as sender**: Currently using `julee@allostasis.ai` as sender. Future work includes:
+- **Configure noreply@ group as sender**: Currently using `info@allostasis.ai` as sender. Future work includes:
   - Setting up `noreply@allostasis.ai` group with proper send-as permissions
   - Configuring Gmail to allow sending from group alias
   - Alternative: Create dedicated user account for `noreply@` instead of group

@@ -7,7 +7,7 @@ Since you have Google Workspace for the allostasis.ai domain, you should use tha
 ### Step 1: Create an App Password in Your Workspace Account
 
 1. **Sign in to your Google Workspace account**
-   - Use your `julee@allostasis.ai` account (or whichever account you want to send from)
+   - Use your `info@allostasis.ai` account (or whichever account you want to send from)
    - Go to https://myaccount.google.com
 
 2. **Enable 2-Step Verification** (if not already enabled)
@@ -30,12 +30,12 @@ SMTP_PORT=587
 SMTP_SECURE=false
 
 # Use your Allostasis Google Workspace account
-SMTP_USER=julee@allostasis.ai
+SMTP_USER=info@allostasis.ai
 SMTP_PASS=your-16-character-app-password
 
 # Professional email addresses
 SMTP_FROM=noreply@allostasis.ai
-SMTP_TO=julee@allostasis.ai
+SMTP_TO=info@allostasis.ai
 ```
 
 ### Step 3: Optional - Create a Dedicated Sending Account
@@ -69,7 +69,7 @@ For better organization, you might want to create a dedicated account for automa
 2. **Submit a test form** at http://localhost:3000/contact
 
 3. **Check both inboxes**:
-   - Admin notification arrives at `julee@allostasis.ai`
+   - Admin notification arrives at `info@allostasis.ai`
    - User confirmation sent to the email they provided
    - Both emails show as from your domain
 

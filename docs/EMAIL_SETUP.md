@@ -28,7 +28,7 @@ SMTP_PORT=587
 SMTP_SECURE=false
 SMTP_USER=your-email@gmail.com
 SMTP_PASS=your-app-password  # NOT your regular password!
-SMTP_TO=julee@allostasis.ai
+SMTP_TO=info@allostasis.ai
 ```
 
 **To get Gmail app password:**
@@ -44,7 +44,7 @@ SMTP_PORT=465
 SMTP_SECURE=true
 SMTP_USER=noreply@yourdomain.com
 SMTP_PASS=your-password
-SMTP_TO=julee@allostasis.ai
+SMTP_TO=info@allostasis.ai
 ```
 
 ### Option C: Using Office 365/Outlook
@@ -54,7 +54,7 @@ SMTP_PORT=587
 SMTP_SECURE=false
 SMTP_USER=your-email@outlook.com
 SMTP_PASS=your-password
-SMTP_TO=julee@allostasis.ai
+SMTP_TO=info@allostasis.ai
 ```
 
 3. **Test the configuration**
@@ -89,7 +89,7 @@ SMTP_TO=julee@allostasis.ai
 2. API validates & sanitizes input
 3. Direct SMTP connection established
 4. Two emails sent:
-   - **Admin notification** to julee@allostasis.ai with full details
+   - **Admin notification** to info@allostasis.ai with full details
    - **User confirmation** to submitter with their submission summary
 5. Success response to user
 
@@ -115,6 +115,26 @@ If you don't have SMTP configured yet:
 3. **Monitor failed sends**
    - Check server logs for SMTP errors
    - Consider implementing a retry queue
+
+## Lead routing (production)
+
+All three delivery paths — the contact-form lead, the agent-path lead, and the
+agent confirmation flow — deliver to `SMTP_TO`, which in production is the
+shared `info@allostasis.ai` mailbox. Personal addresses are deliberately kept
+out of env vars and out of this repo.
+
+Onward routing to a human is handled **inside the mailbox**, not in code:
+
+- A Gmail filter in `info@allostasis.ai` forwards verified contact emails
+  (subjects `Contact request from …` and `[AGENT] Contact request …`) to the
+  operator's personal address. Set up manually through the Gmail interface on
+  2026-11-30.
+- This rule lives only in the mailbox. It must be re-created if the mailbox is
+  reset or migrated, and it does not appear anywhere in this repo or in
+  deployment env vars — by design.
+- **Audit note:** a security review of the mailbox should find exactly one
+  forwarding filter (the one above). Any other forwarding rule, filter, or
+  send-as address is unauthorized and should be investigated.
 
 ## Troubleshooting
 
