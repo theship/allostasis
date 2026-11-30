@@ -50,11 +50,14 @@ export default function ContactForm() {
       try {
         data = await response.json();
       } catch {
-        // Non-JSON response — treat as sent (data already delivered to the route).
+        // Non-JSON body; response.ok below still decides success or failure.
       }
 
-      if (!response.ok && data?.error) {
-        throw new Error(data.error || "Failed to submit form");
+      if (!response.ok) {
+        throw new Error(
+          data?.error ||
+            "Your message could not be sent. Please email info@allostasis.ai directly."
+        );
       }
 
       setShowMessage(true);
