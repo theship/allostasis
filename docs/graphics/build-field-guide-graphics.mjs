@@ -88,7 +88,7 @@ const LABELS = {
       question: ["what your terms denote"],
       pointsBack: null,
       failure: ["One term, three systems, three", "meanings. An agent silently", "picks one."],
-      procedure: ["Ten load-bearing terms, defined", "in three systems. Diff them and", "mark every divergence."],
+      procedure: ["The ten terms the business runs", "on, defined in three systems.", "Diff and mark every divergence."],
       good: ["Data contracts: explicit, owned,", "versioned, and enforced at the", "object, not on a wiki page."],
     },
     {

@@ -272,7 +272,7 @@ export const fieldGuide = {
           procedure: {
             label: "The ten-term diff",
             body:
-              "List your ten most load-bearing business terms. Pull their working definitions from three systems, for example: schema, CRM, docs, and then diff them. Every divergence is a place your agents are already choosing a meaning for you. Budget an afternoon, and expect the diff to be uncomfortable.",
+              "List the ten terms your business runs on — the ones in every contract, dashboard, and handoff. Pull their working definitions from three systems, for example: schema, CRM, docs, and then diff them. Every divergence is a place your agents are already choosing a meaning for you. Budget an afternoon, and expect the diff to be uncomfortable.",
           },
           good: {
             label: "Passing the bar",
