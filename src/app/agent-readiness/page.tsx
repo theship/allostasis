@@ -143,7 +143,7 @@ export default function AgentReadinessPage() {
         </div>
       </section>
 
-      {/* ---------- The honest problem ---------- */}
+      {/* ---------- Aiming for a moving target ---------- */}
       <section className="mx-auto mt-20 max-w-5xl md:mt-28">
         <h2 className="max-w-3xl font-display text-3xl font-semibold leading-tight tracking-tightish text-paper-50 md:text-4xl">
           {g.honestProblem.heading}

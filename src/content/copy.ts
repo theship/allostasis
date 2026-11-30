@@ -432,13 +432,13 @@ export const fieldGuide = {
   },
 
   honestProblem: {
-    heading: "The honest problem",
+    heading: "Aiming for a moving target",
     paragraphs: [
       "Agent-readiness has no mature measurement standard. The benchmarks the field publishes measure model capability, not organizational legibility. No public benchmark tells you whether your company, specifically, can be read. The semantic-platform vendors are right about the problem and sell tooling for the last 20% of it. The other 80% has no product category: the ontology, the governed vocabulary, the reasoning carried into objects, the boundaries and ownership the middle layers describe. That is why it has no owner inside most org charts.",
       // TODO(operator, P3): optional strengthening citation on AI-program measurement
       // immaturity (verify current McKinsey State of AI ROI-measurement figures before
       // citing). Section ships fine without it.
-      "We don't claim a certification that doesn't exist. We measure direction of change on the seven experiments above, and we show our work: the rubric is part of the audit deliverable. And clients keep the rubric.",
+      "We don't claim a certification that doesn't exist. We conduct experiments like the ones above. We discuss our work. We deliver a rubric of measurable, auditable criteria.",
     ],
   },
 
