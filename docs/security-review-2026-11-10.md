@@ -1,8 +1,9 @@
 # Security review: 2026-11-10
 
-> **Internal draft. Do not publish yet.** Per [SECOPS.md](SECOPS.md), details of a
-> leak or an unfixed weakness are published after the fix. This file stays
-> unpushed until item 1 is closed (revocation confirmed) and item 6 is fixed.
+> **Publication gate.** Per [SECOPS.md](SECOPS.md), details of a leak or an
+> unfixed weakness are published after the fix. The original gate (item 1
+> closed, item 6 fixed) was satisfied on 2026-11-30 — see the status addendum.
+> Remaining condition: item 2 (old hosting password revoked at the host).
 
 **Day status:** active secfix day ([SECOPS.md](SECOPS.md), workflow step 3).
 **Scope:** the allostasis repository (all branches, full git history), what
@@ -19,20 +20,59 @@ completed action, "closed" is a verified end state.
 
 | # | Tier | Issue | Status |
 |---|---|---|---|
-| 1 | P0 | Mailbox SMTP app password committed to this public repo | **Open.** Replaced with a placeholder on every branch; GitHub still serves the old value; revocation at the provider not yet confirmed |
-| 2 | P0 | Hosting FTP password committed to this public repo | **Open.** Same state as item 1; account name and host remain in history |
-| 3 | P1 | Production contact form may be failing silently | Open: owner to confirm delivery in the inbox |
-| 4 | P1 | Next.js 15.5.18 has open advisories; fix is 15.5.29 | Open |
-| 5 | P1 | `npm audit`: 41 findings, most fixable in range | Open |
-| 6 | P1 | Contact route and form: third-party mail abuse, weak rate limit, false success on both server and client | Open |
+| 1 | P0 | Mailbox SMTP app password committed to this public repo | **Closed 2026-11-30.** Account password reset deleted every app password at Google; see addendum. GitHub still serves pre-rewrite commits (support ticket pending) |
+| 2 | P0 | Hosting FTP password committed to this public repo | **Open.** Revocation at the host not confirmed; account name and host remain in history. This is now the publication gate |
+| 3 | P1 | Production contact form may be failing silently | **Closed 2026-11-30.** Delivery verified in the inbox, local and production, form and agent path |
+| 4 | P1 | Next.js 15.5.18 has open advisories; fix is 15.5.29 | **Closed 2026-11-29.** 15.5.29 in production |
+| 5 | P1 | `npm audit`: 41 findings, most fixable in range | **Done 2026-11-29.** Remaining: two moderate build-time findings that need Next 16 (item 13) |
+| 6 | P1 | Contact route and form: third-party mail abuse, weak rate limit, false success on both server and client | **Closed 2026-11-30.** Honeypot + minimum-time gate, honest errors server and client, STARTTLS required; see addendum |
 | 7 | P2 | No Dependabot alerts, no CI, `main` unprotected | Open |
 | 8 | P2 | No security headers beyond default HSTS | Open |
 | 9 | P2 | Agent permissions broader than the work needs | Open: removal list delivered to owner |
 | 10 | P2 | Agent conduct: issues seen but not reported; unrequested credential use | Open: rules written, in force once merged, not enforced by tooling |
 | 11 | P2 | Mail password storage: Vercel variable scope, local env file | Open |
-| 12 | P3 | nodemailer major upgrade | Scheduled, on its own |
+| 12 | P3 | nodemailer major upgrade | **Done 2026-11-29.** 10.6.1, verified by real sends on 2026-11-30 |
 | 13 | P3 | Next.js 16 major before 15.x security releases end (2027-01-31) | Scheduled |
 | 14 | P3 | Repo cleanup | Open |
+
+## Status addendum: 2026-11-30
+
+What changed between the review date and publication:
+
+- **The leaked app password was used.** The sending mailbox's inbox holds a
+  wall of bounce messages dated 2026-07-11: an outbound spam campaign
+  (Spanish-language subjects, alphabetized recipient list) sent as the mailbox
+  until Google automatically suspended the account the same day, flagged
+  "might be at risk". The compromise vector is consistent with the app
+  password this review found in the public repository (committed November
+  2025), though not proven. Every send since 2026-07-11 had failed; the
+  pre-hardening route reported success anyway (items 3 and 6).
+- **Item 1 closed.** On 2026-11-30 the owner reset the account password at the
+  admin console — which deletes every app password at Google, the leaked one
+  included — reactivated the account, reset sign-in cookies, re-enabled
+  2-Step Verification, generated a fresh app password, and rotated it into the
+  local environment file and the hosting variable. The mailbox was checked for
+  planted forwarding, filters and send-as addresses; the only forwarding rule
+  present is the one the owner created on 2026-11-30 (documented in
+  [EMAIL_SETUP.md](EMAIL_SETUP.md), "Lead routing"). The GitHub Support step
+  below remains open.
+- **Items 4, 5 and 12 shipped 2026-11-29** on the security-update branch:
+  Next.js 15.5.29, React 19.1.10, nodemailer 10.6.1, `npm audit` reduced to
+  two moderate build-time findings that need Next 16.
+- **Item 6 closed.** Shipped 2026-11-29/30: hidden-field honeypot and
+  minimum-time check (automated submissions get a success-shaped drop), rate
+  limiting per route key, honest delivery errors on all three mail paths
+  (server), the form now fails on any non-ok response (client), STARTTLS
+  required on port 587 with default certificate verification everywhere. The
+  confirmation email to the submitter is sent only after the bot gate and only
+  best-effort after the lead is delivered. An agent contact path was added
+  behind principal email confirmation (signed 72-hour tokens).
+- **Item 3 closed.** Delivery verified in the inbox on 2026-11-30, after the
+  rotation: local form send, production form send, and the agent path end to
+  end (POST → 202 → principal confirmation click → delivery).
+- **Still open:** item 2 (the publication gate), the GitHub Support request,
+  items 7, 8, 9, 11 (rotation done; Sensitive/Production-only scoping
+  unconfirmed), 13 and 14, and enforcement for item 10's rules.
 
 ## Done on 2026-11-10 (not yet closed)
 
