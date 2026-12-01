@@ -1,9 +1,8 @@
 # Security review: 2026-11-10
 
-> **Publication gate.** Per [SECOPS.md](SECOPS.md), details of a leak or an
-> unfixed weakness are published after the fix. The original gate (item 1
-> closed, item 6 fixed) was satisfied on 2026-11-30 — see the status addendum.
-> Remaining condition: item 2 (old hosting password revoked at the host).
+> **Published 2026-11-30.** Per [SECOPS.md](SECOPS.md), details of a leak or an
+> unfixed weakness are published after the fix. Every gate condition is met:
+> items 1 and 2 are closed and item 6 is fixed — see the status addendum.
 
 **Day status:** active secfix day ([SECOPS.md](SECOPS.md), workflow step 3).
 **Scope:** the allostasis repository (all branches, full git history), what
@@ -21,7 +20,7 @@ completed action, "closed" is a verified end state.
 | # | Tier | Issue | Status |
 |---|---|---|---|
 | 1 | P0 | Mailbox SMTP app password committed to this public repo | **Closed 2026-11-30.** Account password reset deleted every app password at Google; see addendum. GitHub still serves pre-rewrite commits (support ticket pending) |
-| 2 | P0 | Hosting FTP password committed to this public repo | **Open.** Revocation at the host not confirmed; account name and host remain in history. This is now the publication gate |
+| 2 | P0 | Hosting FTP password committed to this public repo | **Closed 2026-11-30.** The hosting service was canceled outright; the leaked credential and the account it opened no longer exist |
 | 3 | P1 | Production contact form may be failing silently | **Closed 2026-11-30.** Delivery verified in the inbox, local and production, form and agent path |
 | 4 | P1 | Next.js 15.5.18 has open advisories; fix is 15.5.29 | **Closed 2026-11-29.** 15.5.29 in production |
 | 5 | P1 | `npm audit`: 41 findings, most fixable in range | **Done 2026-11-29.** Remaining: two moderate build-time findings that need Next 16 (item 13) |
@@ -70,9 +69,16 @@ What changed between the review date and publication:
 - **Item 3 closed.** Delivery verified in the inbox on 2026-11-30, after the
   rotation: local form send, production form send, and the agent path end to
   end (POST → 202 → principal confirmation click → delivery).
-- **Still open:** item 2 (the publication gate), the GitHub Support request,
-  items 7, 8, 9, 11 (rotation done; Sensitive/Production-only scoping
-  unconfirmed), 13 and 14, and enforcement for item 10's rules.
+- **Item 2 closed.** Rather than rotate the old hosting FTP password, the
+  owner canceled the hosting service entirely on 2026-11-30 (nothing depended
+  on it: DNS sits on the registrar's nameservers, the site on Vercel, mail on
+  Google). The leaked credential and the account it opened no longer exist.
+  The unused hosting entries were removed from the local environment file the
+  same day (part of item 11).
+- **Still open:** the GitHub Support request (now optional: both leaked
+  credentials are dead, so the pre-rewrite refs GitHub serves expose nothing
+  usable), items 7, 8, 9, 11 (rotation done; Sensitive/Production-only
+  scoping unconfirmed), 13 and 14, and enforcement for item 10's rules.
 
 ## Done on 2026-11-10 (not yet closed)
 
