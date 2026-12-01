@@ -25,8 +25,13 @@ Two pull requests, both reviewed by independent adversarial reviewers before pus
 - cross-spawn bumped to 7.1.2 after the audit gate caught GHSA-ghv9-86vm-4v8m (critical,
   dev-only via eslint) the day it was published.
 
+- Review closeout the same day: `/methods` now redirects on-domain to `/agent-readiness`;
+  retired deploy scripts deleted; mail DNS tightened (SPF `-all`, DMARC `p=quarantine`);
+  branch ruleset on `main` requires a pull request and the `ci` check; agent allowlist trimmed.
+- Print stylesheet: printing a page to PDF now renders black on white with the header once.
+
 ### Open
-- Item 7's GitHub console steps: owner's step.
+- Permission-mode decision (review item 9), Next.js 16 (item 13), DMARC `p=reject` follow-up.
 
 ## 2026-11-10 — Security: credential purge, review, and SecOps process
 
