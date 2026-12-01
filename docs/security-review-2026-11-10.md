@@ -328,11 +328,12 @@ Done 2026-12-01:
 - Stopped tracking `playwright-report/` and `test-results/` and ignored them;
   `.claude/settings.local.json` is ignored in the repo's own `.gitignore`.
 - Node version pinned (`.nvmrc`).
+- `/methods` redirected to an external blog; it now points on-domain at
+  `/agent-readiness`.
 
 Open (owner):
 
 - Mail DNS tightening. Details are withheld until it is done.
-- `/methods` redirects to an external blog; repoint it on-domain.
 - Remove unused GitHub App integrations from the repo.
 
 ## Wider sweep (workflow step 2), done by the second review

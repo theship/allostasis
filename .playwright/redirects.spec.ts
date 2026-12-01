@@ -19,12 +19,10 @@ test("301 /engagement -> /#engage", async ({ request }) => {
   expect(res.headers()["location"]).toContain("/#engage");
 });
 
-test("301 /methods -> external Ghost Applied AI tag", async ({ request }) => {
+test("301 /methods -> /agent-readiness", async ({ request }) => {
   const res = await request.get("/methods", { maxRedirects: 0 });
   expect(res.status()).toBe(301);
-  expect(res.headers()["location"]).toBe(
-    "https://gnowledge-karden.ghost.io/tag/appliedai/"
-  );
+  expect(res.headers()["location"]).toBe("/agent-readiness");
 });
 
 // The retired routes must not 404 (they redirect instead).

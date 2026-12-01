@@ -67,11 +67,10 @@ Old URLs are live/indexed, so they 301-redirect to preserve inbound links and se
 | `/results` | `/` |
 | `/governance` | `/` |
 | `/engagement` | `/#engage` |
-| `/methods` | `https://gnowledge-karden.ghost.io/tag/appliedai/` (external) — see note below |
+| `/methods` | `/agent-readiness` |
 
-> ℹ️ The `/methods` 301 still targets the Ghost blog even though the site no longer links there.
-> It preserves search equity for the retired essays route. Consider repointing it to
-> `/agent-readiness` if the blog is being retired entirely.
+> ℹ️ The `/methods` 301 pointed at the external Ghost blog until 2026-12-01. It now points
+> on-domain at the Field Guide, so no redirect on the site leaves the domain.
 
 > ⚠️ `next.config.mjs` is the **active** config (takes precedence over `next.config.ts`). It must
 > keep the `@next/mdx` wiring and must **not** reintroduce `output: 'export'` — that breaks `/api/contact`.
@@ -187,7 +186,7 @@ npm test           # Playwright E2E
   1-7, per-layer and per-experiment intro paragraphs, all seven probe labels, mid-CTA band,
   pull-quote, offers, no user-visible TODO/placeholder text, no em-dashes, and three-layer /
   seven-experiment language.
-- `redirects.spec.ts` — the 301 consolidation (incl. external `/methods`); retired routes don't 404.
+- `redirects.spec.ts` — the 301 consolidation (incl. `/methods` → `/agent-readiness`); retired routes don't 404.
 - `external-links.spec.ts` — `target`/`rel`/`href` on outbound links; no on-site `/writing` route.
 
 > Playwright's `html` reporter opens a blocking report server; run with `--reporter=line`
