@@ -4,14 +4,18 @@ import { test, expect } from "@playwright/test";
 // Three layers in process order (content, domain of interest, operations),
 // carrying seven experiments numbered 1-7 flat.
 
-const LAYERS = ["Content", "Domain of interest", "Operations"];
+const LAYERS = [
+  "Content: the information your agent actually needs",
+  "Domain of interest",
+  "Operations",
+];
 
 const EXPERIMENTS = [
   "Vision & principles",
   "Vocabulary & contracts",
   "The knowledge graph as domain bounds",
   "The deterministic boundary",
-  "Workflows from observation, not the org chart",
+  "Workflows from observation",
   "A single owner of judgment",
   "Evals & feedback",
 ];
@@ -27,13 +31,16 @@ const PROBES = [
 ];
 
 test.describe("/agent-readiness", () => {
-  test("renders the H1 and the header meta line", async ({ page }) => {
+  test("renders the H1 and the subtitle", async ({ page }) => {
     await page.goto("/agent-readiness");
     await expect(page.locator("main h1")).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      /three layers, seven experiments/i
+      /How to Confuse Your Agents/i
     );
-    await expect(page.locator("main")).toContainText(/Updated November 2026/i);
+    // The dateline ("Updated …") is optional in copy.ts; the subtitle is not.
+    await expect(page.locator("main")).toContainText(
+      "Can your agents read your organization?"
+    );
   });
 
   test("renders the three layer headings, in process order", async ({ page }) => {
@@ -41,8 +48,10 @@ test.describe("/agent-readiness", () => {
     for (const name of LAYERS) {
       await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
     }
-    const body = (await page.locator("main").innerText()).replace(/\s+/g, " ");
-    const positions = LAYERS.map((l) => body.indexOf(l));
+    // Order is checked on headings: the inline overview SVG names the layers
+    // too, and its text shows up in innerText ahead of the layer cards.
+    const headings = await page.locator("main").getByRole("heading").allInnerTexts();
+    const positions = LAYERS.map((l) => headings.findIndex((h) => h.includes(l)));
     expect(positions.every((p) => p >= 0)).toBe(true);
     expect(positions).toEqual([...positions].sort((a, b) => a - b));
   });
@@ -64,12 +73,12 @@ test.describe("/agent-readiness", () => {
     await page.goto("/agent-readiness");
     const main = page.locator("main");
     const intros = [
-      "These are the objects an agent can actually read",          // layer 01
+      "Two kinds of meaning have to survive the pipeline",          // layer 01
       "Content fixes what your terms mean.",                        // layer 02
       "What runs as machinery rather than judgment",                // layer 03
       "Every organization runs on a set of positions",              // exp 1
       "Your organization has almost certainly stated everything an agent needs.", // exp 2
-      "Relationships are where unstructured corpora fail hardest",  // exp 3
+      "Left to raw tables and prose, an agent infers your domain's structure", // exp 3
       "Every real process has deterministic parts and judgment parts", // exp 4
       "There's at least one person in your org whose undocumented knowledge", // exp 5
       "The principle is older than agents",                         // exp 6
@@ -101,9 +110,12 @@ test.describe("/agent-readiness", () => {
 
   test("renders the pull-quote and the offers section", async ({ page }) => {
     await page.goto("/agent-readiness");
-    await expect(page.locator("main blockquote")).toContainText(
-      /vision-fidelity problem, not a documentation problem/i
-    );
+    // The Evidence section renders its own blockquotes; filter to the pull-quote.
+    await expect(
+      page
+        .locator("main blockquote")
+        .filter({ hasText: /vision-fidelity problem, not a documentation problem/i })
+    ).toBeVisible();
     await expect(
       page.getByRole("heading", { name: /How to work with us/i })
     ).toBeVisible();
