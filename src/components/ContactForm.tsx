@@ -75,7 +75,9 @@ export default function ContactForm() {
 
   return (
     <>
-      <form onSubmit={handleSubmit} className="space-y-6">
+      {/* method="post": if JS hasn't hydrated, a native submit must never do a
+          GET that puts name/email/phone into the URL and server logs. */}
+      <form method="post" onSubmit={handleSubmit} className="space-y-6">
         <div className="grid gap-6 md:grid-cols-3">
           <div>
             <label htmlFor="name" className="mb-2 block font-sans text-sm font-medium text-paper-200">
