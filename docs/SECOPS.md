@@ -119,6 +119,13 @@ availability-only; cheap fix beats expensive fix.
 - **New versions wait a few days.** Do not adopt a package version published
   the same day; when `npm audit fix` moves many transitives, review the
   lockfile diff and prefer versions at least a few days old.
+- **Check the release date on Dependabot security pull requests before
+  merging.** The `cooldown` in `.github/dependabot.yml` covers version updates
+  only; GitHub does not apply it to security updates, so a security pull
+  request can propose a version published that same day. Look up when the
+  proposed version was published and apply the rule above: if it is same-day,
+  wait, unless the advisory is being exploited and the owner decides to take
+  it early.
 - **Lockfile provenance**: every entry resolves to the public registry with an
   integrity hash; no git/tarball sources without a recorded reason. Check when
   touching the lockfile on a secfix day.
@@ -245,16 +252,15 @@ Review them like dependencies.
      that write, delete, install, push, deploy or handle secrets fail this
      test.
   3. The session's permission mode. Decide deliberately whether this project
-     should run in an automatic mode at all while `main` is unprotected.
+     should run in an automatic mode at all if `main` has no branch rule.
   4. Entries left over from other projects, one-off commands, and entries
      naming tools that no longer exist.
 - **Deliverable:** a list of entries to remove or narrow, delivered to the
   owner. The owner applies it; an agent does not edit permission settings on
   its own initiative.
-- **Enforcement beats text.** Every rule in this document is advisory while
-  `git push` is allow-listed, the session runs in an automatic mode and
-  `main` is unprotected. A branch rule on `main` and a trimmed allowlist do
-  more than any wording here.
+- **Enforcement beats text.** Every rule in this document is advisory unless
+  tooling backs it. A branch rule on `main` and a narrow allowlist do more
+  than any wording here.
 - **Baseline for this repo.** Keep: the exact Playwright test command, local
   `curl` GETs, `lsof` on the dev ports, read-only `git log`/`git status`,
   `npm audit` with no flags. Let these prompt every time: any `git push`,

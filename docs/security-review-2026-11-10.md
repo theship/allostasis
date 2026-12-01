@@ -25,14 +25,14 @@ completed action, "closed" is a verified end state.
 | 4 | P1 | Next.js 15.5.18 has open advisories; fix is 15.5.29 | **Closed 2026-11-29.** 15.5.29 in production |
 | 5 | P1 | `npm audit`: 41 findings, most fixable in range | **Done 2026-11-29.** Remaining: the postcss chain vendored in next (two advisories now rated high, two moderate), build-time only; parked, path-scoped and dated in the CI audit gate until Next 16 (item 13) |
 | 6 | P1 | Contact route and form: third-party mail abuse, weak rate limit, false success on both server and client | **Closed 2026-11-30.** Honeypot + minimum-time gate, honest errors server and client, STARTTLS required; see addendum |
-| 7 | P2 | No Dependabot alerts, no CI, `main` unprotected | Open |
-| 8 | P2 | No security headers beyond default HSTS | Open |
-| 9 | P2 | Agent permissions broader than the work needs | Open: removal list delivered to owner |
-| 10 | P2 | Agent conduct: issues seen but not reported; unrequested credential use | Open: rules written, in force once merged, not enforced by tooling |
-| 11 | P2 | Mail password storage: Vercel variable scope, local env file | Open |
+| 7 | P2 | No Dependabot alerts, no CI, `main` unprotected | **Done 2026-12-01.** Dependabot (grouped, 7-day cooldown) and CI (lint, typecheck, audit gate, full Playwright suite against a production build) live; the gate caught a new critical cross-spawn advisory on its second day. Owner's console steps done the same day: branch rule on `main`, Dependabot security updates, secret scanning with push protection; see addendum |
+| 8 | P2 | No security headers beyond default HSTS | **Closed 2026-12-01.** CSP with dev/preview/production variants plus nosniff, `X-Frame-Options: DENY`, referrer and permissions policies on every response; asserted by CI specs and verified live on production |
+| 9 | P2 | Agent permissions broader than the work needs | **Done 2026-12-01.** Allowlist trimmed from 71 entries to 24 at the owner's request; the permission-mode decision remains the owner's |
+| 10 | P2 | Agent conduct: issues seen but not reported; unrequested credential use | **Done 2026-12-01.** Rules merged and loaded by every session; backed by the branch rule on `main` (item 7) and the trimmed allowlist (item 9) |
+| 11 | P2 | Mail password storage: Vercel variable scope, local env file | **Done 2026-12-01.** Owner stored the password as a Sensitive, Production-only variable and redeployed; the `vercel.app` alias redirects to the domain; local env file is mode `600`; see addendum |
 | 12 | P3 | nodemailer major upgrade | **Done 2026-11-29.** 10.6.1, verified by real sends on 2026-11-30 |
 | 13 | P3 | Next.js 16 major before 15.x security releases end (2027-01-31) | Scheduled |
-| 14 | P3 | Repo cleanup | Open |
+| 14 | P3 | Repo cleanup | **Done 2026-12-01.** Repo cleanup, `/methods` on-domain, mail DNS tightened (DMARC at `p=quarantine`; `p=reject` to follow), unused GitHub App removed; see addendum |
 
 ## Status addendum: 2026-11-30
 
@@ -85,6 +85,59 @@ What changed between the review date and publication:
   credentials are dead, so the pre-rewrite refs GitHub serves expose nothing
   usable), items 7, 8, 9, 11 (rotation done; Sensitive/Production-only
   scoping unconfirmed), 13 and 14, and enforcement for item 10's rules.
+
+## Status addendum: 2026-12-01
+
+- **Item 11 done.** It is marked done rather than closed because the Vercel
+  settings are the owner's report, not independently verified.
+  - *Owner-reported:* the mail password is stored in Vercel as a Sensitive
+    variable scoped to Production only, with no copy in Development or
+    Preview, and production was redeployed. A production contact-form send
+    after the redeploy delivered the submitter confirmation, which the route
+    sends only after the lead notification goes out without error.
+  - *Checked from this machine:* the public alias `allostasis-psi.vercel.app`
+    returns `308` to `https://allostasis.ai/`, deep paths included, and the
+    local environment file is mode `600`.
+  - *Not done:* the review's preference for no SMTP credentials (or a test
+    mailbox) in local development. The agent contact path was not re-tested
+    after the redeploy.
+- **Item 9 done.** On 2026-12-01, at the owner's request, an agent replaced
+  the project allowlist with a trimmed one: 24 entries, down from 71. The
+  review's removal list was applied, along with the wrong-project and stale
+  one-off entries. Checked afterwards: no push, checkout, remove, install,
+  hosting or other-project entry remains. Marked done rather than closed
+  because the permission-mode decision is still the owner's.
+- **Item 14, repo-side steps done:** the retired `archive/deploy*.sh` scripts
+  are deleted, `playwright-report/index.html` is no longer tracked, and the
+  repo's own `.gitignore` covers `.claude/settings.local.json`.
+  `.gitlab-ci.yml` and the empty `next.config.ts` were already gone and
+  `.nvmrc` already pins Node.
+- **Item 7, owner's console steps done.** A branch ruleset on `main` blocks
+  deletion and force-pushes, requires a pull request, and requires the `ci`
+  check to pass on a branch that is up to date with `main`; its bypass list
+  is empty. An agent read the active rules back through GitHub's public API;
+  the empty bypass list is from the owner's export. Owner-reported:
+  Dependabot alerts and security updates are on, and secret scanning and push
+  protection are on. The non-provider patterns option the review asked for
+  is not offered on this repository's settings page.
+- **Item 10 done.** The rules are now backed by tooling: a direct push to
+  `main` is rejected (item 7) and consequential commands prompt (item 9).
+- **Item 14 done.**
+  - `/methods` now redirects on-domain to `/agent-readiness`.
+  - Mail DNS: SPF is `-all` and DMARC is `p=quarantine`, both confirmed at
+    the authoritative nameservers. Owner-reported: a production contact-form
+    send afterwards passed SPF, DKIM and DMARC. Moving DMARC to `p=reject`
+    follows once the reports have been reviewed.
+  - Owner-reported: the unused Netlify GitHub App is uninstalled; the Vercel
+    app stays, since it deploys the site.
+- **Open items are listed by title only.** [SECOPS.md](SECOPS.md) says
+  details of an unfixed weakness are published after the fix. Earlier
+  versions of this document described items 7, 9 and 14 in detail while they
+  were open; on 2026-12-01 those sections were trimmed until each item was
+  fixed. Earlier versions remain in this repository's history.
+- **Still open:** the permission-mode decision (item 9, owner), item 13
+  (scheduled), the DMARC `p=reject` follow-up, and the optional GitHub
+  Support request.
 
 ## Done on 2026-11-10 (not yet closed)
 
@@ -164,10 +217,9 @@ Process failures found in the retained logs:
   to the project.
 
 **Done:** rules written in [SECOPS.md](SECOPS.md) ("Agents working on this
-project") and the root `CLAUDE.md`. They will apply to every session once
-merged; a shorter version is in the project's agent memory meanwhile.
-**Not done:** nothing enforces them. A branch rule on `main` and a trimmed
-allowlist (items 7 and 9) do more than the text.
+project") and the root `CLAUDE.md`, merged 2026-11-30 and loaded by every
+session.
+**Enforcement:** in place since 2026-12-01 through items 7 and 9.
 
 ## Open, in priority order
 
@@ -235,13 +287,13 @@ always verify TLS.
 
 ### 7. Alerting, CI and branch protection (P2)
 
-None of the bindings the SecOps process assumes exist yet.
-**Fix (human, GitHub settings):** enable Dependabot alerts and security
-updates; enable non-provider secret scanning patterns; add a rule on `main`
-requiring a pull request.
-**Fix (agent, one PR):** `.github/dependabot.yml` (weekly; minor and patch
-grouped; majors separate), and a CI workflow running lint, typecheck, the
-Playwright tests and `npm audit --audit-level=high`.
+**Done 2026-12-01 (agent):** `.github/dependabot.yml` (weekly; minor and
+patch grouped; majors separate) and a CI workflow running lint, typecheck,
+the audit gate and the Playwright tests.
+**Done 2026-12-01 (human, GitHub settings):** Dependabot alerts and security
+updates enabled; secret scanning and push protection enabled; a ruleset on
+`main` requiring a pull request and the `ci` check. See the 2026-12-01
+addendum.
 
 ### 8. Security headers (P2, agent)
 
@@ -257,9 +309,11 @@ The project allowlist had grown to 71 entries, including wildcard `git push`,
 that read or change hosting environment variables, plus about 25 entries left
 over from an unrelated project. The session had also been running in an
 automatic permission mode, so these raised no prompts.
-**Fix:** apply the removal list delivered with this review; adopt the "Agent
-permissions review" section of [SECOPS.md](SECOPS.md); decide deliberately
-whether automatic mode is appropriate while `main` is unprotected.
+**Done 2026-12-01:** the allowlist was trimmed to 24 entries (see the
+2026-12-01 addendum), and the "Agent permissions review" section of
+[SECOPS.md](SECOPS.md) is adopted.
+**Open (human):** decide deliberately which permission mode this project
+runs in.
 
 ### 11. Mail password storage (P2, human)
 
@@ -286,15 +340,21 @@ on its own, with the full gate.
 
 ### 14. Cleanup (P3)
 
-- Delete the unused `.gitlab-ci.yml`, the empty `next.config.ts` beside the
+Done 2026-12-01:
+
+- Deleted the unused `.gitlab-ci.yml`, the empty `next.config.ts` beside the
   live `next.config.mjs`, and the retired `archive/deploy*.sh` scripts.
-- Stop tracking `playwright-report/` and `test-results/` and ignore them; also
-  ignore `.claude/settings.local.json` in the repo's own `.gitignore`.
-- Pin a Node version (`engines` or `.nvmrc`).
-- Tighten mail DNS once the contact flow is fixed: SPF is `~all` and DMARC is
-  `p=none`, so the domain can be spoofed today.
-- `/methods` redirects to an external blog; repoint it on-domain.
-- Remove unused GitHub App integrations from the repo.
+- Stopped tracking `playwright-report/` and `test-results/` and ignored them;
+  `.claude/settings.local.json` is ignored in the repo's own `.gitignore`.
+- Node version pinned (`.nvmrc`).
+- `/methods` redirected to an external blog; it now points on-domain at
+  `/agent-readiness`.
+
+- Mail DNS tightened: SPF was `~all` and DMARC `p=none`, so the domain could
+  be spoofed; they are now `-all` and `p=quarantine`.
+- Unused GitHub App integration removed from the repo.
+
+Follow-up: move DMARC to `p=reject` after reviewing the reports.
 
 ## Wider sweep (workflow step 2), done by the second review
 

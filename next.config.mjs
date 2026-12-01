@@ -4,9 +4,6 @@ const withMDX = createMDX({
   extension: /\.mdx?$/,
 });
 
-// External destination for retired /methods (essays now live on the Ghost blog).
-const GHOST_APPLIED_AI = 'https://gnowledge-karden.ghost.io/tag/appliedai/';
-
 // Security headers (security review 2026-11-10, item 8). The site loads no
 // third-party resources at runtime: fonts are self-hosted by next/font at
 // build time and there are no external scripts, styles or analytics.
@@ -67,8 +64,8 @@ const nextConfig = {
       { source: '/results', destination: '/', statusCode: 301 },
       { source: '/governance', destination: '/', statusCode: 301 },
       { source: '/engagement', destination: '/#engage', statusCode: 301 },
-      // /methods now points to the external Ghost Applied AI tag.
-      { source: '/methods', destination: GHOST_APPLIED_AI, statusCode: 301 },
+      // /methods points on-domain at the Field Guide (security review item 14).
+      { source: '/methods', destination: '/agent-readiness', statusCode: 301 },
     ];
   },
 };

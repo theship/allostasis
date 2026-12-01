@@ -19,9 +19,8 @@ export const routes = {
 
 // External destinations only. Nothing on the site links out to the Ghost blog
 // any more: the "point of view" destination is the on-domain Field Guide
-// (routes.fieldGuide), and the Writing nav item has been retired.
-// NOTE: the /methods 301 in next.config.mjs still targets the Ghost Applied AI
-// tag; see docs/ARCHITECTURE_DEVELOPMENT.md if that should move on-domain too.
+// (routes.fieldGuide), and the Writing nav item has been retired. The /methods
+// 301 in next.config.mjs points at the Field Guide too.
 export const links = {
   linkedin: "https://www.linkedin.com/in/jburdekin/",
 };

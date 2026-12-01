@@ -46,3 +46,6 @@ next-env.d.ts
 # Playwright output (review item 14)
 test-results/
 playwright-report/
+
+# local agent permission settings (review item 14)
+.claude/settings.local.json
