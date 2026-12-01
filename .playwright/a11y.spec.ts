@@ -29,7 +29,7 @@ test("home is the slim router: hero, thesis, engage, closing CTA", async ({ page
   await expect(page.getByRole("heading", { name: /The vision gap/i })).toBeVisible();
   await expect(page.getByRole("heading", { name: /How we engage/i })).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: /how much of your vision your agents can actually see/i })
+    page.getByRole("heading", { name: /how much of your vision your agents read/i })
   ).toBeVisible();
 });
 
@@ -51,7 +51,7 @@ test("nav Field Guide link works", async ({ page }) => {
     .click();
   await expect(page).toHaveURL(/\/agent-readiness$/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    /three layers, seven experiments/i
+    /How to Confuse Your Agents/i
   );
 });
 
@@ -65,7 +65,7 @@ test("footer links to the Field Guide", async ({ page }) => {
 test("the three offers render identically on / and /agent-readiness", async ({ page }) => {
   const offerNames = [
     "The Agent-Readiness Audit",
-    "The Semantic Architecture Engagement",
+    "The Legibility Build",
     "Fractional Knowledge Engineering",
   ];
   for (const route of ["/", "/agent-readiness"]) {
@@ -88,9 +88,11 @@ test("about page names the practitioner", async ({ page }) => {
   await expect(page.locator("main")).toContainText("Julee Burdekin");
 });
 
-test("contact form keeps the qualifying field schema", async ({ page }) => {
+test("contact form keeps the lead field schema", async ({ page }) => {
   await page.goto("/contact");
-  for (const id of ["name", "email", "phone", "company", "role", "challenge", "timeline", "budget", "details"]) {
+  for (const id of ["name", "email", "phone", "company", "role"]) {
     await expect(page.locator(`#${id}`)).toHaveCount(1);
   }
+  // The spam honeypot field is part of the schema the API expects.
+  await expect(page.locator("#website")).toHaveCount(1);
 });

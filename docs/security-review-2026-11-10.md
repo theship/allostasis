@@ -23,7 +23,7 @@ completed action, "closed" is a verified end state.
 | 2 | P0 | Hosting FTP password committed to this public repo | **Closed 2026-11-30.** The hosting service was canceled outright; the leaked credential and the account it opened no longer exist |
 | 3 | P1 | Production contact form may be failing silently | **Closed 2026-11-30.** Delivery verified in the inbox, local and production, form and agent path |
 | 4 | P1 | Next.js 15.5.18 has open advisories; fix is 15.5.29 | **Closed 2026-11-29.** 15.5.29 in production |
-| 5 | P1 | `npm audit`: 41 findings, most fixable in range | **Done 2026-11-29.** Remaining: two moderate build-time findings that need Next 16 (item 13) |
+| 5 | P1 | `npm audit`: 41 findings, most fixable in range | **Done 2026-11-29.** Remaining: the postcss chain vendored in next (two advisories now rated high, two moderate), build-time only; parked, path-scoped and dated in the CI audit gate until Next 16 (item 13) |
 | 6 | P1 | Contact route and form: third-party mail abuse, weak rate limit, false success on both server and client | **Closed 2026-11-30.** Honeypot + minimum-time gate, honest errors server and client, STARTTLS required; see addendum |
 | 7 | P2 | No Dependabot alerts, no CI, `main` unprotected | Open |
 | 8 | P2 | No security headers beyond default HSTS | Open |
@@ -56,8 +56,14 @@ What changed between the review date and publication:
   [EMAIL_SETUP.md](EMAIL_SETUP.md), "Lead routing"). The GitHub Support step
   below remains open.
 - **Items 4, 5 and 12 shipped 2026-11-29** on the security-update branch:
-  Next.js 15.5.29, React 19.1.10, nodemailer 10.6.1, `npm audit` reduced to
-  two moderate build-time findings that need Next 16.
+  Next.js 15.5.29 and nodemailer 10.6.1; `npm audit` reduced to the vendored
+  postcss chain that needs Next 16. **Correction (2026-11-30):** an earlier
+  version of this addendum said React 19.1.10 shipped. It did not —
+  react/react-dom remain 19.1.0; the React server-package fixes arrive
+  vendored inside Next 15.5.29, and the advisory feeds list nothing against
+  react 19.1.0 itself. The advisory feeds now also rate two of the postcss
+  advisories high (not moderate as first written); they are parked,
+  path-scoped and dated, in `scripts/audit-gate.mjs`.
 - **Item 6 closed.** Shipped 2026-11-29/30: hidden-field honeypot and
   minimum-time check (automated submissions get a success-shaped drop), rate
   limiting per route key, honest delivery errors on all three mail paths

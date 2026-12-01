@@ -272,7 +272,7 @@ export const fieldGuide = {
           procedure: {
             label: "The ten-term diff",
             body:
-              "List the ten terms your business runs on — the ones in every contract, dashboard, and handoff. Pull their working definitions from three systems, for example: schema, CRM, docs, and then diff them. Every divergence is a place your agents are already choosing a meaning for you. Budget an afternoon, and expect the diff to be uncomfortable.",
+              "List the ten terms your business runs on: the ones in every contract, dashboard, and handoff. Pull their working definitions from three systems, for example: schema, CRM, docs, and then diff them. Every divergence is a place your agents are already choosing a meaning for you. Budget an afternoon, and expect the diff to be uncomfortable.",
           },
           good: {
             label: "Passing the bar",
@@ -299,7 +299,7 @@ export const fieldGuide = {
           tagline:
             "The KG as the control plane that defines your agents' domain of interest.",
           intro:
-            "Left to raw tables and prose, an agent infers your domain's structure statistically, and it will invent relationships that don't exist in your business. The fix is not locking your domain experts in a room to ratify a graph preemptively — that's a fool's errand: inefficient, and the results are short-lived. The fix is a dynamic graph, grown from your objects and corrected by the people who know, versioned like code. It gives the agent something to check against. Done properly, the graph isn't something the agent consults. It's the surface the agent navigates.",
+            "Left to raw tables and prose, an agent infers your domain's structure statistically, and it will invent relationships that don't exist in your business. The fix is not locking your domain experts in a room to ratify a graph preemptively; that's a fool's errand: inefficient, and the results are short-lived. The fix is a dynamic graph, grown from your objects and corrected by the people who know, versioned like code. It gives the agent something to check against. Done properly, the graph isn't something the agent consults. It's the surface the agent navigates.",
           failurePattern: {
             label: "Failure pattern",
             body:
@@ -313,7 +313,7 @@ export const fieldGuide = {
           good: {
             label: "Passing the bar",
             body:
-              "An explicit domain model of entities, relationships, and metric dependencies — grown from your objects, corrected by your experts as it's used, versioned, and wired in as the boundary of agent investigation rather than background reading.",
+              "An explicit domain model of entities, relationships, and metric dependencies, grown from your objects, corrected by your experts as it's used, versioned, and wired in as the boundary of agent investigation rather than background reading.",
           },
         },
       ],
@@ -381,7 +381,7 @@ export const fieldGuide = {
           tagline:
             "Sub-tasks return results. They never return reasoning.",
           intro:
-            "The principle is older than agents: judgment needs a single accountable owner. Distribute a decision across a committee, with human or agent members, and every member can be locally right while the outcome is incoherent: correct cause identified, disconnected action recommended, an outlook that follows from neither. The current architectural expression of the principle is one agent that owns the reasoning end to end; it may delegate focused investigations to sub-agents and machinery, but delegations return results, never conclusions. In most orgs nobody owns judgment outright — but people do own decisions. Chart who decides what, and judgment becomes something an agent can locate.",
+            "The principle is older than agents: judgment needs a single accountable owner. Distribute a decision across a committee, with human or agent members, and every member can be locally right while the outcome is incoherent: correct cause identified, disconnected action recommended, an outlook that follows from neither. The current architectural expression of the principle is one agent that owns the reasoning end to end; it may delegate focused investigations to sub-agents and machinery, but delegations return results, never conclusions. In most orgs nobody owns judgment outright, but people do own decisions. Chart who decides what, and judgment becomes something an agent can locate.",
           failurePattern: {
             label: "Failure pattern",
             body:
