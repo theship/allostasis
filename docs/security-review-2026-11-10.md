@@ -29,7 +29,7 @@ completed action, "closed" is a verified end state.
 | 8 | P2 | No security headers beyond default HSTS | **Closed 2026-12-01.** CSP with dev/preview/production variants plus nosniff, `X-Frame-Options: DENY`, referrer and permissions policies on every response; asserted by CI specs and verified live on production |
 | 9 | P2 | Agent permissions broader than the work needs | Open: removal list delivered to owner |
 | 10 | P2 | Agent conduct: issues seen but not reported; unrequested credential use | Open: rules written, in force once merged, not enforced by tooling |
-| 11 | P2 | Mail password storage: Vercel variable scope, local env file | Open |
+| 11 | P2 | Mail password storage: Vercel variable scope, local env file | **Done 2026-12-01.** Owner stored the password as a Sensitive, Production-only variable and redeployed; the `vercel.app` alias redirects to the domain; local env file is mode `600`; see addendum |
 | 12 | P3 | nodemailer major upgrade | **Done 2026-11-29.** 10.6.1, verified by real sends on 2026-11-30 |
 | 13 | P3 | Next.js 16 major before 15.x security releases end (2027-01-31) | Scheduled |
 | 14 | P3 | Repo cleanup | Open |
@@ -85,6 +85,25 @@ What changed between the review date and publication:
   credentials are dead, so the pre-rewrite refs GitHub serves expose nothing
   usable), items 7, 8, 9, 11 (rotation done; Sensitive/Production-only
   scoping unconfirmed), 13 and 14, and enforcement for item 10's rules.
+
+## Status addendum: 2026-12-01
+
+- **Item 11 done.** It is marked done rather than closed because the Vercel
+  settings are the owner's report, not independently verified.
+  - *Owner-reported:* the mail password is stored in Vercel as a Sensitive
+    variable scoped to Production only, with no copy in Development or
+    Preview, and production was redeployed. A production contact-form send
+    after the redeploy delivered the submitter confirmation, which the route
+    sends only after the lead notification goes out without error.
+  - *Checked from this machine:* the public alias `allostasis-psi.vercel.app`
+    returns `308` to `https://allostasis.ai/`, deep paths included, and the
+    local environment file is mode `600`.
+  - *Not done:* the review's preference for no SMTP credentials (or a test
+    mailbox) in local development. The agent contact path was not re-tested
+    after the redeploy.
+- **Still open:** branch protection on `main` (item 7, owner's console step),
+  items 9 and 14, enforcement for item 10's rules, item 13 (scheduled), and
+  the optional GitHub Support request.
 
 ## Done on 2026-11-10 (not yet closed)
 
