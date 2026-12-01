@@ -58,7 +58,8 @@ export default function AgentReadinessPage() {
     <article className="px-6 pb-24 pt-36 md:px-10 md:pt-44">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        // "<" escaped so copy text can never close the script tag early.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
 
       {/* ---------- Header block ---------- */}
