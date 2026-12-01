@@ -25,8 +25,8 @@ completed action, "closed" is a verified end state.
 | 4 | P1 | Next.js 15.5.18 has open advisories; fix is 15.5.29 | **Closed 2026-11-29.** 15.5.29 in production |
 | 5 | P1 | `npm audit`: 41 findings, most fixable in range | **Done 2026-11-29.** Remaining: the postcss chain vendored in next (two advisories now rated high, two moderate), build-time only; parked, path-scoped and dated in the CI audit gate until Next 16 (item 13) |
 | 6 | P1 | Contact route and form: third-party mail abuse, weak rate limit, false success on both server and client | **Closed 2026-11-30.** Honeypot + minimum-time gate, honest errors server and client, STARTTLS required; see addendum |
-| 7 | P2 | No Dependabot alerts, no CI, `main` unprotected | Open |
-| 8 | P2 | No security headers beyond default HSTS | Open |
+| 7 | P2 | No Dependabot alerts, no CI, `main` unprotected | **Done 2026-12-01.** Dependabot (grouped, 7-day cooldown) and CI (lint, typecheck, audit gate, full Playwright suite against a production build) live; the gate caught a new critical cross-spawn advisory on its second day. Branch protection on `main` remains the owner's console step |
+| 8 | P2 | No security headers beyond default HSTS | **Closed 2026-12-01.** CSP with dev/preview/production variants plus nosniff, `X-Frame-Options: DENY`, referrer and permissions policies on every response; asserted by CI specs and verified live on production |
 | 9 | P2 | Agent permissions broader than the work needs | Open: removal list delivered to owner |
 | 10 | P2 | Agent conduct: issues seen but not reported; unrequested credential use | Open: rules written, in force once merged, not enforced by tooling |
 | 11 | P2 | Mail password storage: Vercel variable scope, local env file | Open |

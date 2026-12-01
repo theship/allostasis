@@ -2,6 +2,33 @@
 
 All notable structural, positioning, and architectural changes to the Allostasis AI site.
 
+## 2026-12-01 — Security: CI, Dependabot, audit gate, security headers (review items 7 and 8)
+
+Two pull requests, both reviewed by independent adversarial reviewers before push.
+
+### Added
+- **CI on every PR and push to `main`** (PR 3): lint, typecheck, `scripts/audit-gate.mjs`
+  (fails on any unparked high/critical advisory; parks are per-GHSA, path-scoped and dated),
+  and the full Playwright suite against a production build. Actions SHA-pinned, read-only
+  token, no credential persistence.
+- **Dependabot**: npm and github-actions, weekly, grouped minor+patch, majors separate,
+  7-day cooldown.
+- **Security headers on every response** (PR 4): Content-Security-Policy with
+  dev/preview/production variants (production: no `unsafe-eval`, no third-party script hosts,
+  `frame-src 'none'`), `X-Content-Type-Options`, `X-Frame-Options: DENY`, `Referrer-Policy`,
+  `Permissions-Policy`. JSON-LD `<` escaping; contact form `method="post"` against
+  pre-hydration GET leaks. Asserted by `.playwright/security-headers.spec.ts`, verified live.
+
+### Changed
+- The first full CI run exposed stale Playwright specs (pre-rewrite copy) and four em dashes
+  on /agent-readiness that violated the guide's own style test; specs updated, copy reworded.
+- cross-spawn bumped to 7.1.2 after the audit gate caught GHSA-ghv9-86vm-4v8m (critical,
+  dev-only via eslint) the day it was published.
+
+### Open
+- Branch protection on `main` (require PR + the `ci` check) and the Dependabot/secret-scanning
+  console switches: owner's step.
+
 ## 2026-11-10 — Security: credential purge, review, and SecOps process
 
 Active secfix day. Full detail in [security-review-2026-11-10.md](security-review-2026-11-10.md).
