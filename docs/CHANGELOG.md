@@ -26,8 +26,7 @@ Two pull requests, both reviewed by independent adversarial reviewers before pus
   dev-only via eslint) the day it was published.
 
 ### Open
-- Branch protection on `main` (require PR + the `ci` check) and the Dependabot/secret-scanning
-  console switches: owner's step.
+- Item 7's GitHub console steps: owner's step.
 
 ## 2026-11-10 — Security: credential purge, review, and SecOps process
 

@@ -252,16 +252,15 @@ Review them like dependencies.
      that write, delete, install, push, deploy or handle secrets fail this
      test.
   3. The session's permission mode. Decide deliberately whether this project
-     should run in an automatic mode at all while `main` is unprotected.
+     should run in an automatic mode at all if `main` has no branch rule.
   4. Entries left over from other projects, one-off commands, and entries
      naming tools that no longer exist.
 - **Deliverable:** a list of entries to remove or narrow, delivered to the
   owner. The owner applies it; an agent does not edit permission settings on
   its own initiative.
-- **Enforcement beats text.** Every rule in this document is advisory while
-  `git push` is allow-listed, the session runs in an automatic mode and
-  `main` is unprotected. A branch rule on `main` and a trimmed allowlist do
-  more than any wording here.
+- **Enforcement beats text.** Every rule in this document is advisory unless
+  tooling backs it. A branch rule on `main` and a narrow allowlist do more
+  than any wording here.
 - **Baseline for this repo.** Keep: the exact Playwright test command, local
   `curl` GETs, `lsof` on the dev ports, read-only `git log`/`git status`,
   `npm audit` with no flags. Let these prompt every time: any `git push`,
