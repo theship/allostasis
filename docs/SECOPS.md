@@ -283,9 +283,10 @@ Review them like dependencies.
   enabled; see the open items in the latest review.*
 - **Bumps:** `.github/dependabot.yml`: weekly, minor+patch grouped, majors
   separate, plus github-actions. *To be added.*
-- **CI:** `.github/workflows/ci.yml`: lint, typecheck, the Playwright tests
-  and `npm audit --audit-level=high` on every PR. *To be added; today the only
-  PR check is the Vercel build.*
+- **CI:** `.github/workflows/ci.yml` (added 2026-11-30): lint, typecheck, the
+  Playwright tests against a production build, and the audit gate
+  (`scripts/audit-gate.mjs` — fails on any unparked high/critical advisory;
+  parks are per-GHSA, path-scoped and dated in the script itself) on every PR.
 - **Local gate:** `npm audit`, then
   `npm run lint && npm run typecheck && npm run build`, then
   `PW_TEST_HTML_REPORT_OPEN=never npx playwright test --reporter=line`.

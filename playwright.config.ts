@@ -18,8 +18,11 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: 'npm run dev',
+    // CI must exercise the production build — the CSP differs there (no
+    // 'unsafe-eval'), so dev-mode tests cannot catch a production CSP break.
+    command: process.env.CI ? 'npm run build && npm run start' : 'npm run dev',
     url: 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
+    timeout: 240_000,
   },
 });
