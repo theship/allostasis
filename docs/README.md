@@ -6,6 +6,10 @@
 - [**ARCHITECTURE_DEVELOPMENT.md**](ARCHITECTURE_DEVELOPMENT.md) — project structure, information architecture, 301 redirects, the `copy.ts` content model, design system, SEO
 - [**CHANGELOG.md**](CHANGELOG.md) — dated record of structural/positioning changes
 
+### Security
+- [**SECOPS.md**](SECOPS.md) — dependency watch, secfix-day workflow, prioritization rubric, rules for agents, agent permissions review
+- [**security-review-2026-11-10.md**](security-review-2026-11-10.md) — latest review: issues, fixes, status
+
 ### Deployment
 - [**VERCEL-DEPLOYMENT-PLAN.md**](VERCEL-DEPLOYMENT-PLAN.md) — Vercel deployment guide & troubleshooting
 
