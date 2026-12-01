@@ -119,6 +119,13 @@ availability-only; cheap fix beats expensive fix.
 - **New versions wait a few days.** Do not adopt a package version published
   the same day; when `npm audit fix` moves many transitives, review the
   lockfile diff and prefer versions at least a few days old.
+- **Check the release date on Dependabot security pull requests before
+  merging.** The `cooldown` in `.github/dependabot.yml` covers version updates
+  only; GitHub does not apply it to security updates, so a security pull
+  request can propose a version published that same day. Look up when the
+  proposed version was published and apply the rule above: if it is same-day,
+  wait, unless the advisory is being exploited and the owner decides to take
+  it early.
 - **Lockfile provenance**: every entry resolves to the public registry with an
   integrity hash; no git/tarball sources without a recorded reason. Check when
   touching the lockfile on a secfix day.
