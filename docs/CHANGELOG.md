@@ -2,6 +2,27 @@
 
 All notable structural, positioning, and architectural changes to the Allostasis AI site.
 
+## 2026-12-03 — Security: first Dependabot round; majors parked until Next 16
+
+### Changed
+- Dependabot's first weekly round, merged by the owner after CI: actions/checkout
+  5.1.0 → 7.0.1 (PR 5) and the grouped minor+patch npm bump, 10 packages (PR 6).
+- The two major bumps parked with `@dependabot ignore this major version`:
+  `@next/mdx` 16 (PR 7 — CI green, but a plugin one major ahead of the framework is
+  skew with no upside) and `eslint-config-next` 16 (PR 9 — its flat config crashes
+  Next 15's deprecated `next lint`). Both return with the Next 16 upgrade (item 13).
+- Branch ruleset on `main` re-verified through the API during the round: pull request
+  required, `ci` check required on an up-to-date branch, force pushes and deletion
+  blocked, bypass list empty.
+
+## 2026-12-02 — Security: postcss advisories cleared with a package.json override
+
+### Changed
+- next@15 pins postcss 8.4.31, which carried four advisories. An `overrides` entry
+  now points next at the top-level postcss 8.5.33, removing the pinned copy from the
+  lockfile; `npm audit` reports no findings and the audit gate's two dated parks are
+  deleted (PR 14). The override goes away with Next 16 (item 13).
+
 ## 2026-12-01 — Security: CI, Dependabot, audit gate, security headers (review items 7 and 8)
 
 Two pull requests, both reviewed by independent adversarial reviewers before push.
