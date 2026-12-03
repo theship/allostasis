@@ -23,7 +23,7 @@ completed action, "closed" is a verified end state.
 | 2 | P0 | Hosting FTP password committed to this public repo | **Closed 2026-11-30.** The hosting service was canceled outright; the leaked credential and the account it opened no longer exist |
 | 3 | P1 | Production contact form may be failing silently | **Closed 2026-11-30.** Delivery verified in the inbox, local and production, form and agent path |
 | 4 | P1 | Next.js 15.5.18 has open advisories; fix is 15.5.29 | **Closed 2026-11-29.** 15.5.29 in production |
-| 5 | P1 | `npm audit`: 41 findings, most fixable in range | **Done 2026-11-29.** Remaining: the postcss chain vendored in next (two advisories now rated high, two moderate), build-time only; parked, path-scoped and dated in the CI audit gate until Next 16 (item 13) |
+| 5 | P1 | `npm audit`: 41 findings, most fixable in range | **Done 2026-11-29.** The postcss chain vendored in next (two advisories rated high, two moderate, build-time only) was parked in the CI audit gate until 2026-12-02, then removed by a `package.json` override (see the 2026-12-02 addendum) |
 | 6 | P1 | Contact route and form: third-party mail abuse, weak rate limit, false success on both server and client | **Closed 2026-11-30.** Honeypot + minimum-time gate, honest errors server and client, STARTTLS required; see addendum |
 | 7 | P2 | No Dependabot alerts, no CI, `main` unprotected | **Done 2026-12-01.** Dependabot (grouped, 7-day cooldown) and CI (lint, typecheck, audit gate, full Playwright suite against a production build) live; the gate caught a new critical cross-spawn advisory on its second day. Owner's console steps done the same day: branch rule on `main`, Dependabot security updates, secret scanning with push protection; see addendum |
 | 8 | P2 | No security headers beyond default HSTS | **Closed 2026-12-01.** CSP with dev/preview/production variants plus nosniff, `X-Frame-Options: DENY`, referrer and permissions policies on every response; asserted by CI specs and verified live on production |
@@ -138,6 +138,20 @@ What changed between the review date and publication:
 - **Still open:** the permission-mode decision (item 9, owner), item 13
   (scheduled), the DMARC `p=reject` follow-up, and the optional GitHub
   Support request.
+
+## Status addendum: 2026-12-02
+
+- **Item 5, postcss.** `package.json` now carries an `overrides` entry that
+  makes next@15 use the project's top-level postcss (8.5.33, published
+  2026-11-13) instead of the 8.4.31 copy next pins. All four postcss
+  advisories applied only to that pinned copy. With the override, `npm audit`
+  reports no findings, the two parks are removed from
+  `scripts/audit-gate.mjs`, and lint, typecheck and the Playwright suite pass
+  against the production build. Remove the override when Next 16 lands
+  (item 13): Next 16 pins a patched postcss itself. Item 13 keeps its date.
+- **GitHub Support request.** The owner filed the ticket on 2026-12-01 and
+  closed the item as due diligence done. GitHub may decline, since both
+  credentials are dead; no further action either way.
 
 ## Done on 2026-11-10 (not yet closed)
 
