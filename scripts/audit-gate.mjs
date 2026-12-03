@@ -10,21 +10,13 @@ import { execSync } from "node:child_process";
 // GHSA id, the only dependency path it may appear at, why, and when it dies.
 // Tracked in docs/security-review-2026-11-10.md (items 5 and 13).
 const PARKED = [
-  // postcss <=8.5.22 vendored inside next@15. Build-time only: it processes
-  // this repo's own CSS, never untrusted input. Fix is Next 16 (item 13),
-  // scheduled before 15.x security releases end — which is also this park's
-  // hard expiry. Parked 2026-11-30.
-  // (Two further postcss advisories, GHSA-qx2v-qp2m-jg93 and
-  // GHSA-fxqj-rqcc-2cmp, ride the same chain at moderate severity — below
-  // this gate, so deliberately not parked.)
-  ...["GHSA-6g55-p6wh-862q", "GHSA-r28c-9q8g-f849"].map(
-    (ghsa) => ({
-      ghsa,
-      node: "node_modules/next/node_modules/postcss",
-      reason: "postcss via next — unparked by Next 16 (item 13)",
-      expires: "2027-01-31",
-    })
-  ),
+  // Empty since 2026-12-02. The postcss advisories that were parked here
+  // (GHSA-6g55-p6wh-862q, GHSA-r28c-9q8g-f849, at
+  // node_modules/next/node_modules/postcss) are cleared by the `overrides`
+  // entry in package.json, which makes next@15 use the top-level, patched
+  // postcss. Drop that override when Next 16 lands (item 13): Next 16 pins a
+  // patched postcss itself.
+  // Shape of a park: { ghsa, node, reason, expires: "YYYY-MM-DD" }.
 ];
 
 const GATED = new Set(["high", "critical"]);
