@@ -41,9 +41,9 @@ const LABELS = {
       name: "Domain", // layers[1].name is "Domain of interest"; shortened
       descriptor: "Domain of interest", // layers[1].name
       descriptorCol: ["Domain of", "interest"],
-      tagline: ["dynamic", "knowledge", "graph"], // layers[1].tagline, shortened
-      taglineLine: "dynamic knowledge graph",
-      taglineNarrow: ["dynamic knowledge graph"],
+      tagline: ["dynamic", "domain", "model"], // layers[1].tagline, shortened
+      taglineLine: "dynamic domain model",
+      taglineNarrow: ["dynamic domain model"],
     },
     {
       id: "operations",
@@ -75,7 +75,7 @@ const LABELS = {
       pointsBackLine: "a wrong tradeoff",
       failure: ["Vision lives in decks and heads.", "The agent flattens it into the", "internet's average answer."],
       procedure: ["Give an agent only your written", "surfaces. Pose one decision your", "leadership finds obvious."],
-      good: ["A short, ratified principles", "document that states positions.", "Version it like code."],
+      good: ["A short principles document", "that takes clear positions.", "Version it like code."],
     },
     {
       n: 2, layer: 0,
@@ -89,13 +89,13 @@ const LABELS = {
       pointsBack: null,
       failure: ["One term, three systems, three", "meanings. An agent silently", "picks one."],
       procedure: ["The ten terms the business runs", "on, defined in three systems.", "Diff and mark every divergence."],
-      good: ["Data contracts: explicit, owned,", "versioned, and enforced at the", "object, not on a wiki page."],
+      good: ["Data contracts: explicit, owned,", "versioned, and enforced at the", "object itself."],
     },
     {
       n: 3, layer: 1,
-      name: "The knowledge graph as domain bounds",
-      nameLines: ["The knowledge graph", "as domain bounds"],
-      colName: ["Knowledge", "graph"],
+      name: "The domain model as a boundary",
+      nameLines: ["The domain model", "as a boundary"],
+      colName: ["Domain", "model"],
       probe: "The traversal probe",
       probeLines: ["The traversal probe"],
       colProbe: ["Traversal", "probe"],
@@ -103,9 +103,9 @@ const LABELS = {
       questionNarrow: ["how your terms relate, and", "how far an agent may roam"],
       pointsBack: ["an invented", "relationship"],
       pointsBackLine: "an invented relationship",
-      failure: ["The answer cites a causal chain", "nobody recognises. The edges", "were never objects."],
+      failure: ["The answer cites a causal chain", "nobody recognizes. Relationships", "were never objects."],
       procedure: ["A metric moved. Compare the", "agent's causal map with your", "best analyst's."],
-      good: ["A ratified, versioned domain", "model, wired in as the boundary", "of agent investigation."],
+      good: ["A versioned domain model your", "experts correct, wired in as the", "boundary of agent investigation."],
     },
     {
       n: 4, layer: 2,
@@ -115,12 +115,12 @@ const LABELS = {
       probe: "The misallocation inventory",
       probeLines: ["The misallocation", "inventory"],
       colProbe: ["Misallocation", "inventory"],
-      question: ["what runs as machinery", "rather than judgment"],
+      question: ["what runs in a", "deterministic pipeline"],
       pointsBack: ["noise-chasing"],
       pointsBackLine: "noise-chasing",
-      failure: ["An agent decides what counts", "as a signal. Nobody can say", "which calls were real."],
-      procedure: ["List every step left to model", "judgment. Mark each: could a", "threshold pipeline do this?"],
-      good: ["A written boundary. Tested", "machinery runs first; agents", "work the queue downstream."],
+      failure: ["An agent decides what counts", "as a signal. Nobody can tell", "real changes from noise."],
+      procedure: ["List each step left to an AI", "model. Could a deterministic", "pipeline do it instead?"],
+      good: ["The boundary is written down.", "A deterministic pipeline runs", "first. Agents work its queue."],
     },
     {
       n: 5, layer: 2,
@@ -163,7 +163,7 @@ const LABELS = {
       question: ["how you know any of it", "is working"],
       pointsBack: null,
       failure: ["“The agent seems better lately.”", "No baseline, no metric: nothing", "separates improvement from luck."],
-      procedure: ["Take one real mistake. How did", "you find out? A customer or an", "escalation is an incident process."],
+      procedure: ["Take one real mistake. How did", "you find out? If a customer told", "you, that's an incident process."],
       good: ["A graded set of real cases, rerun", "on change. Each failure traces", "to the layer and object behind it."],
     },
   ],
@@ -185,8 +185,8 @@ const LABELS = {
     positions: "positions", customer: "customer", crm: "CRM", billing: "billing", support: "support",
     schema: "schema", docs: "docs", contract: "contract", producer: "producer", consumers: "consumers",
     invented: "invented", agent: "agent", analyst: "analyst", notLegal: "not legal",
-    signal: "signal", noise: "noise", pipeline: "pipeline", judgment: "judgment",
-    boundary: "boundary", machinery: "machinery", queue: "queue", gap: "gap",
+    signal: "signal", noise: "noise", deterministic: "deterministic", judgment: "judgment",
+    boundary: "boundary", detPipeline: ["deterministic", "pipeline"], queue: "queue", gap: "gap",
     rescue: "rescue", count: "count", docsOnly: "docs only", inp: "in", out: "out",
     stopAsk: "stop, ask", foldBack: "fold back", cause: "cause", action: "action", outcome: "outcome",
     owner: "owner", ownerQ: "owner?", results: "results", noBaseline: "no baseline",
@@ -283,7 +283,7 @@ function mk(theme, v) {
 
   // annotation inside schematics: body italic, the smallest size in the scale
   p.lab = (x, y, s, a, f) => p.text(x, y, s, { c: "fg-b fg-i", z: z.bS, f: f || C.t3, a });
-  p.labMid = z.bS * 0.3; // baseline offset that centres an annotation on a y
+  p.labMid = z.bS * 0.3; // baseline offset that centers an annotation on a y
 
   const strokeAttrs = (o) =>
     ` stroke="${o.s || C.line}" stroke-width="${o.w || 1.5}"${o.dash ? ` stroke-dasharray="${o.dash}"` : ""}${o.dash === DOT ? ` stroke-linecap="round"` : ""}${o.o ? ` stroke-opacity="${o.o}"` : ""}`;
@@ -574,14 +574,14 @@ const SCHEMA = {
         s += p.bar(0, y - 3, 100, 6, C.t3) + p.ln(108, y, 138, y, { dash: DOT, w: 1 });
         s += kinds[i] === "sq" ? p.bar(146, y - 6, 12, 12, C.accentText) : p.circ(152, y, 6);
       });
-      return s + p.lab(170, 12 + p.labMid, W.pipeline) + p.lab(170, 34 + p.labMid, W.judgment);
+      return s + p.lab(170, 12 + p.labMid, W.deterministic) + p.lab(170, 34 + p.labMid, W.judgment);
     },
     G: (p) => {
       const { C } = p;
       return [0, 30, 60].map((x) => p.rect(x, 48, 20, 20)).join("") + p.ln(20, 58, 30, 58) + p.ln(50, 58, 60, 58) + p.arrow(80, 58, 104, 58) +
         p.ln(110, 18, 110, 108, { s: C.accentText, w: 2 }) + p.lab(110, 11, W.boundary, "middle") +
         [124, 134, 144].map((x) => p.bar(x, 48, 5, 20, C.t3)).join("") + p.arrow(156, 58, 184, 58) + p.circ(198, 58, 12) +
-        p.lab(0, 96, W.machinery) + p.lab(198, 96, W.agent, "middle") + p.lab(122, 41, W.queue);
+        p.lab(0, 92, W.detPipeline[0]) + p.lab(0, 110, W.detPipeline[1]) + p.lab(198, 96, W.agent, "middle") + p.lab(122, 41, W.queue);
     },
   },
   5: {
