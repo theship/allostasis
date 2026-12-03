@@ -56,13 +56,13 @@ All paths are under `fieldGuide` in `src/content/copy.ts`.
 | `Domain of interest` (`layers[1].descriptor`) | `layers[1].name` | overview, lede, systems |
 | `Objects agents access`, `Envisioned output` (`descriptor`) | The owner's sketch. Not in `copy.ts` yet; closest is `layers[0].tagline` ("The objects you expose to an agent") | overview, lede, systems |
 | `object declarations, interfaces & contracts, human-qualified vocabulary` (`tagline`, `taglineLine`, `taglineNarrow`) | `layers[0].tagline`, shortened | overview, lede, systems |
-| `dynamic knowledge graph` | `layers[1].tagline`, shortened | overview, lede, systems |
+| `dynamic domain model` | `layers[1].tagline`, shortened | overview, lede, systems |
 | `instrumented, auditable process` | `layers[2].tagline` | overview, lede, systems |
 | Experiment names (`experiments[n].name`, `nameLines`) | `layers[i].experiments[j].name`, verbatim | lede, detail, narrow systems |
-| Short column names (`colName`): "Knowledge graph", "Deterministic boundary", "Workflows from observation", "Single owner of judgment" | Same field, shortened to fit a 120-unit column | wide systems only |
+| Short column names (`colName`): "Domain model", "Deterministic boundary", "Workflows from observation", "Single owner of judgment" | Same field, shortened to fit a 120-unit column | wide systems only |
 | Probe names (`probe`, `probeLines`) | `experiments[j].procedure.label`, verbatim | lede, detail, narrow systems |
 | Short probe names (`colProbe`): "Tradeoff probe" and so on | Same field without "The" | wide systems only |
-| `question` lines ("how your leadership decides", "what your terms denote", "how your terms relate, and how far an agent may roam", "what runs as machinery rather than judgment", "what the documented workflow actually is", "who owns the call", "how you know any of it is working") | The matching clause of the parent `layers[i].intro`. These intros are marked `TODO(operator)` in `copy.ts`, so expect them to change | lede |
+| `question` lines ("how your leadership decides", "what your terms denote", "how your terms relate, and how far an agent may roam", "what runs in a deterministic pipeline", "what the documented workflow actually is", "who owns the call", "how you know any of it is working") | The matching clause of the parent `layers[i].intro`. These intros are marked `TODO(operator)` in `copy.ts`, so expect them to change | lede |
 | `failure` captions | `experiments[j].failurePattern.body`, cut down | detail |
 | `procedure` captions | `experiments[j].procedure.body`, cut down | detail |
 | `good` captions | `experiments[j].good.body`, cut down | detail |
@@ -71,14 +71,14 @@ All paths are under `fieldGuide` in `src/content/copy.ts`.
 | `pointsBack` ("a wrong tradeoff", "an invented relationship", "noise-chasing", "a rescue", "an incoherent chain") | Experiment 7 `intro`: "a wrong tradeoff points at experiment 1, an invented relationship at 3, noise-chasing at 4, a rescue at 5, an incoherent chain at 6" | systems |
 | `Evals point back at the experiment that failed` (`loopNote`), `each failure points back` (`loopSource`) | Experiment 7 `tagline` and `intro` | overview, systems |
 | `Seven experiments, in process order` (`overviewNote`) | `layersIntro.heading`, shortened | overview |
-| Words inside the small schematics (`LABELS.s`) | Nouns from that experiment's own copy: "customer", "schema", "CRM", "docs" (experiment 2); "agent", "analyst" (3); "signal", "noise", "pipeline", "queue" (4); "rescue" (5); "cause", "action", "outcome", "owner", "results" (6); "customer", "escalation" (7); and so on | detail |
+| Words inside the small schematics (`LABELS.s`) | Nouns from that experiment's own copy: "customer", "schema", "CRM", "docs" (experiment 2); "agent", "analyst" (3); "signal", "noise", "deterministic", "judgment", "deterministic pipeline", "queue" (4); "rescue" (5); "cause", "action", "outcome", "owner", "results" (6); "customer", "escalation" (7); and so on | detail |
 
 The `<title>` and `<desc>` of each file are assembled from the same strings,
 so they update with the labels.
 
 Things drawn but not stated in the copy, so they stay illustrative: which
 cells diverge in the ten-term diff (experiment 2), where the two rescue marks
-sit (experiment 5), which steps are marked as pipeline work (experiment 4).
+sit (experiment 5), which steps are marked as deterministic (experiment 4).
 None of them carries a number or a rate.
 
 One reading of the copy to confirm: the return path points at experiments 1,

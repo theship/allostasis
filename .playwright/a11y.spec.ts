@@ -77,7 +77,7 @@ test("the three offers render identically on / and /agent-readiness", async ({ p
     }
     // The DIAGNOSTIC body is the §6 text, from the single copy.ts source.
     await expect(page.locator("main")).toContainText(
-      "three data contracts your leadership needs to ratify"
+      "three data contracts your leadership needs to approve"
     );
   }
 });

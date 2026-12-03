@@ -13,7 +13,7 @@ const LAYERS = [
 const EXPERIMENTS = [
   "Vision & principles",
   "Vocabulary & contracts",
-  "The knowledge graph as domain bounds",
+  "The domain model as a boundary",
   "The deterministic boundary",
   "Workflows from observation",
   "A single owner of judgment",
@@ -73,9 +73,9 @@ test.describe("/agent-readiness", () => {
     await page.goto("/agent-readiness");
     const main = page.locator("main");
     const intros = [
-      "Two kinds of meaning have to survive the pipeline",          // layer 01
+      "Two kinds of meaning have to reach your agents intact",      // layer 01
       "Content fixes what your terms mean.",                        // layer 02
-      "What runs as machinery rather than judgment",                // layer 03
+      "What runs in a deterministic pipeline, and what is left to judgment?", // layer 03
       "Every organization runs on a set of positions",              // exp 1
       "Your organization has almost certainly stated everything an agent needs.", // exp 2
       "Left to raw tables and prose, an agent infers your domain's structure", // exp 3
@@ -114,7 +114,7 @@ test.describe("/agent-readiness", () => {
     await expect(
       page
         .locator("main blockquote")
-        .filter({ hasText: /vision-fidelity problem, not a documentation problem/i })
+        .filter({ hasText: /vision-fidelity problem/i })
     ).toBeVisible();
     await expect(
       page.getByRole("heading", { name: /How to work with us/i })
