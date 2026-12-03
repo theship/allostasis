@@ -51,7 +51,7 @@ export const meta = {
   pages: {
     home: {
       title:
-        "Allostasis · Agent-readiness for organizations that run agents on themselves",
+        "Allostasis · Agent-readiness for organizations that use AI agents for their own operations",
       description:
         "For CTOs, platform leads, and founders running AI agents on their own org: where your data objects don't carry your vision, agents guess. We close that gap.",
     },
@@ -76,7 +76,7 @@ export const offers = [
     kicker: "01 · DIAGNOSTIC",
     name: "The Agent-Readiness Audit",
     body:
-      "A fixed-scope, fixed-price diagnostic. You get: a scored map of all three layers against our rubric; the term diff run across your actual systems, with every divergence documented; a rescue-count baseline on named workflows; a map of which steps in those workflows are deterministic and currently left to agent judgment; and three data contracts your leadership needs to ratify to unblock the program. The fastest way to know where you stand.",
+      "The audit is the fastest way to know where you stand. You get a diagnostics rubric and the term diff run across your actual systems, with every divergence documented. You also get a rescue-count baseline on named workflows, and a map of the steps in those workflows that are deterministic but currently left to agent judgment. Last, we name three data contracts your leadership needs to approve to unblock the program.",
     // TODO(operator, P2): add duration ("N weeks") to this meta line when decided — do not invent.
     meta: "Fixed scope, fixed price",
   },
@@ -84,14 +84,14 @@ export const offers = [
     kicker: "02 · BUILD",
     name: "The Legibility Build",
     body:
-      "A defined project to close the gaps the audit found: principles written to be cited, the vocabulary contracted and the domain model ratified and kept live as a control surface for agent reasoning, the deterministic boundary drawn and encoded as machinery, workflows rebuilt as execution surfaces from observed runs, and judgment ownership made explicit in the architecture. It integrates with whatever platform you run, and your team owns it after we leave. The project is scoped from the audit, and we bring in senior specialists as the work requires.",
+      "We scope a project based on our audit, and senior specialists close the gaps the audit found. That can mean writing principles an agent can cite, contracting your vocabulary, and keeping the domain model live as a control plane for agent reasoning. It can also mean drawing the deterministic boundary and building the deterministic pipeline behind it, rebuilding workflows as execution surfaces from observed runs, and making judgment ownership explicit in the architecture. The work integrates with whatever platform you run, and your team owns it after we leave.",
     meta: "Defined project, scoped from the audit",
   },
   {
     kicker: "03 · RETAINER",
     name: "Fractional Knowledge Engineering",
     body:
-      "Ongoing senior partnership for organizations scaling agent use, where the living ontology needs continuous architecture, governance, and evals.",
+      "We provide ongoing senior partnership for organizations scaling agent use, where the living ontology needs governance, evals, and architectural development.",
     meta: "Monthly retainer",
   },
 ];
@@ -110,9 +110,9 @@ export const home = {
   thesis: {
     heading: "The vision gap",
     paragraphs: [
-      "Everything valuable in your company begins as leadership vision. Bringing that vision to life generates data all over the org: specs, code, pipelines, CRM records, internal messages, support threads. Almost none of that data were designed to carry the vision along: the same entity is named three ways, definitions go stale at different rates in different systems, reasoning stays in someone's head while only the procedural steps are recorded. The data drift away from the original intent.",
-      "Humans absorb drifts in judgment. Agents can't. They act on the data objects literally, at scale, and carry ambiguity downstream into further reasoning and tasks. We call the distance between what leadership means and what the objects say the vision gap. Closing it is architecture work, not transcription work. And it's the part of agent-readiness that no one in the org chart currently owns.",
-      "Use the Field Guide tests this week to find where in your own organization you're confusing your agents.",
+      "Everything valuable in your company begins as leadership vision. Bringing that vision to life generates data all over the org: specs, code, data pipelines, CRM records, internal messages, support threads. Almost none of that data were designed to carry the vision along: the same entity is named three ways, definitions go stale at different rates in different systems, reasoning stays in someone's head while only the procedural steps are recorded. The data drift away from the original intent.",
+      "Humans absorb drifts in judgment. Agents can't do so reliably. They act on the data objects literally, at scale, and carry ambiguity downstream into further reasoning and tasks. We call the distance between what leadership means and what the objects say the vision gap. Closing the gap is the architectural work that no one in the org chart currently owns.",
+      "Use the Field Guide experiments this week to find where in your own organization you're confusing your agents.",
     ],
     link: {
       label: "Read: How to Confuse Your Agents",
@@ -127,7 +127,7 @@ export const home = {
   closingCta: {
     heading: "Find out how much of your vision your agents read.",
     body:
-      "We run a fixed-scope and fixed-price audit similar to the tests in the Field Guide, and tell you where your agents are guessing.",
+      "We run an audit similar to the experiments in the Field Guide to tell you where your agents are guessing.",
     cta: { label: cta.primaryLabel, href: routes.contact },
   },
 };
@@ -195,7 +195,7 @@ export const fieldGuide = {
   kicker: "Field Guide",
   title: "How to Confuse Your Agents",
   subtitle:
-    "Can your agents read your organization? Where does legibility fail? Let's test for some weak areas: where generative agents might elaborate on an organization that simply isn't yours. You can run every experiment here in-house, with the tools and access you already have.",
+    "Can your agents read your organization? Where does legibility fail? An agent builds its picture of your company from data objects: schemas, records, code, docs, tickets, half-written conventions. Where those objects are thin or contradictory, it may not stop to ask. It fills the gap with a statistically plausible guess. The guess compounds downstream. This guide covers where that gap comes from and how to test for it in your own systems.",
 
   // Maintained by hand; bump on edits. `updatedISO` backs the JSON-LD dateModified.
   // updated: "November 2026",
@@ -205,24 +205,24 @@ export const fieldGuide = {
 
   opening: {
     paragraphs: [
-      "An agent builds its picture of your company from data objects: schemas, records, code, docs, tickets, half-written conventions. Where those objects are thin or contradictory, it may not stop to ask. It fills the gap with a statistically plausible guess. The guess compounds downstream. This guide covers where that gap comes from, how to measure it, and what closing it actually consists of.",
+      "The experiments below look for weak spots, where an agent fills in details about an organization that isn't yours. You can run every one in-house, with the tools and access you already have.",
     ],
   },
 
   reframe: {
-    heading: "Agent-readiness is not a prompting problem.",
+    heading: "Agent-readiness starts before the prompt.",
     paragraphs: [
       "\"We documented everything and the agent still guesses\" is such a common report.",
       "Humans execute based on the world they perceive and on the information they have access to. Their execution begins with someone's vision: a founder's thesis, a product lead's read on the customer. Execution on that vision generates work product. But it also produces artifacts all over the org that were most likely not designed to carry the vision that inspired them. So foundational meaning drifts: the same entity is named different ways, a definition current in one system is stale in another, someone's rationale for a workflow is stuck in their head while they record only the operational procedures.",
-      "Discovering the difference between data and vision takes forensics. Humans' agility allows them to absorb the delta between an ocean of data and a foundational vision. How do AI agents handle the gap? They can burrow deep into the data pool. But it's stunning how literally they act against their assumed knowledge. As they iterate, create their own artifacts and hand them off, foundational context dies. And because agents are scaling capacity, the consequences can be catastrophic.",
-      "We call the distance between what leadership means and what the data say the vision gap. Agent-readiness is the work of closing it: architecture work, not transcription work. That distinction drives everything that follows.",
+      "Discovering the difference between data and vision takes forensics. Humans' agility allows them to absorb the delta between an ocean of data and a foundational vision. How do AI agents handle the gap? They can burrow deep into the data pool. But it's stunning how literally they act against their assumed knowledge. As they iterate, create their own artifacts, and hand them off, foundational context dies. And because agents run at scale, the consequences can be severe.",
+      "We call the distance between what leadership means and what the data say the vision gap. Agent-readiness is the work of closing it.",
     ],
   },
 
   layersIntro: {
-    heading: "Three layers, in process order with seven experiments",
+    heading: "Three layers of the vision manifest: content, domain, and operations",
     body:
-      "An agent-ready organization is built in order of process: you give the agents content, then you bind them to constraints, then you test the output. Each layer below carries its own experiments. Each experiment has a failure pattern, a procedure, and what \"Passing the bar\" looks like. Run all seven without specialized tooling to get a working map of where you stand.",
+      "An agent-ready organization is built in order of process: you give the agents content, then you constrain them based on a particular worldview, then you cycle through and improve the output. Each layer below carries its own experiments. Each experiment has a failure pattern, a procedure, and what \"Passing the bar\" looks like. Run all seven without specialized tooling to get a working map of where you stand.",
   },
 
   // Exactly 3 layers, in process order. Experiments are numbered 1-7 across
@@ -235,27 +235,27 @@ export const fieldGuide = {
       tagline:
         "The data objects you expose to an agent: declarations, interfaces and contracts, and human-qualified vocabulary.",
       intro:
-        "Two kinds of meaning have to survive the pipeline: what your terms denote and how decisions are made. Miss the first and agents reason like a generic company. Miss the second and they reason precisely about entities that don't quite exist.",
+        "Two kinds of meaning have to reach your agents intact: how decisions are made and what your terms denote. Miss the first and agents reason like a generic company. Miss the second and they reason precisely about entities that don't quite exist.",
       experiments: [
         {
           number: "1",
           name: "Vision & principles",
           intro:
-            "Every organization runs on a set of positions its leadership treats as settled: what to optimize, what to refuse, which tradeoffs are already decided. Very little of that is usually written anywhere an agent can retrieve it. When an agent hits a genuine tradeoff, it should be reasoning from your positions, not from the median opinion of its training data.",
+            "Every organization runs on a set of positions its leadership treats as settled: what to optimize, what to refuse, which tradeoffs are already decided. Very little of that is usually written anywhere an agent can retrieve it. When an agent hits a genuine tradeoff, it should reason from your positions. Without them, it reasons from the median opinion in its training data.",
           failurePattern: {
             label: "Failure pattern",
             body:
-              "The vision exists in comms channels, in pitch decks, and all-hands recordings. The agent consumes all of it and flattens it into a probability mass. So when it hits a real tradeoff, if the vision is stuck in the visionary's head, the resolution is the internet's average answer, not yours.",
+              "The vision exists in comms channels, pitch decks, and all-hands recordings. The agent consumes all of it and flattens it into a probability mass. So when it hits a real tradeoff and the vision is stuck in someone's head, it falls back on the internet's average answer.",
           },
           procedure: {
             label: "The tradeoff probe",
             body:
-              "Pick one decision your leadership would consider obvious, one where \"it depends\" is the wrong answer. Give an agent only your written surfaces and pose the decision. If it hedges, or decides the way a generic company would, this part of the substrate is missing.",
+              "Pick one decision your leadership would consider obvious, one where \"it depends\" is the wrong answer. Give an agent only your written surfaces and pose the decision. If it hedges, or decides the way a generic company would, your principles aren't written anywhere the agent can reach.",
           },
           good: {
             label: "Passing the bar",
             body:
-              "A short, ratified principles document that states positions, not values-poster abstractions. Written horizons, values, and principles are something an agent can cite mid-reasoning. Version it like code.",
+              "Leadership has approved a short principles document that takes clear positions. A written position is something an agent can cite mid-reasoning. Version the document like code.",
           },
         },
         {
@@ -271,12 +271,12 @@ export const fieldGuide = {
           procedure: {
             label: "The ten-term diff",
             body:
-              "List the ten terms your business runs on: the ones in every contract, dashboard, and handoff. Pull their working definitions from three systems, for example: schema, CRM, docs, and then diff them. Every divergence is a place your agents are already choosing a meaning for you. Budget an afternoon, and expect the diff to be uncomfortable.",
+              "List the ten terms your business runs on: the ones in every contract, dashboard, and handoff. Pull their working definitions from at least three systems, for example schema, CRM, CMS, and final whitepapers, and then diff them. Every divergence is a place your agents are already choosing a meaning for you. Expect the diff to be uncomfortable.",
           },
           good: {
             label: "Passing the bar",
             body:
-              "Data contracts: explicit, owned, versioned agreements about what an object means and guarantees, between the team that produces it and the teams that consume it. Enforce them at the object, not on a wiki page.",
+              "You have data contracts. Each one is an explicit, owned, versioned agreement about what an object means and guarantees, made between the team that produces it and the teams that consume it. The contracts are enforced at the object itself.",
           },
         },
       ],
@@ -286,7 +286,7 @@ export const fieldGuide = {
       number: "02",
       name: "Domain of interest",
       tagline:
-        "A dynamic knowledge graph that bounds what your agents may investigate.",
+        "A dynamic domain model that bounds what your agents may investigate.",
       // TODO(operator, P2): layer intro seeded from the retired group headings and
       // layer copy — rewrite in your own words.
       intro:
@@ -294,11 +294,11 @@ export const fieldGuide = {
       experiments: [
         {
           number: "3",
-          name: "The knowledge graph as domain bounds",
+          name: "The domain model as a boundary",
           tagline:
-            "The KG as the control plane that defines your agents' domain of interest.",
+            "The domain model is the control plane that defines your agents' domain of interest.",
           intro:
-            "Left to raw tables and prose, an agent infers your domain's structure statistically, and it will invent relationships that don't exist in your business. The fix is not locking your domain experts in a room to ratify a graph preemptively; that's a fool's errand: inefficient, and the results are short-lived. The fix is a dynamic graph, grown from your objects and corrected by the people who know, versioned like code. It gives the agent something to check against. Done properly, the graph isn't something the agent consults. It's the surface the agent navigates.",
+            "Left to raw tables and prose, an agent infers your domain's structure statistically, and it will invent relationships that don't exist in your business. Locking your domain experts in a room to define a domain model up front is a fool's errand. It is inefficient, and the results are short-lived. A better fix is a dynamic domain model, grown from your objects and corrected by the people who know. It is versioned like code. It gives the agent something to check against. Done properly, it is the surface the agent navigates.",
           failurePattern: {
             label: "Failure pattern",
             body:
@@ -307,12 +307,12 @@ export const fieldGuide = {
           procedure: {
             label: "The traversal probe",
             body:
-              "Pick a real symptom from last quarter: a metric that moved. Ask an agent, with only your written surfaces, to lay out the plausible causes and how it would check each one. Compare its causal map to the one your best analyst carries in their head. Every relationship the agent missed or invented is an edge you never ratified.",
+              "Pick a real symptom from last quarter: a metric that moved. Ask an agent, with only your written surfaces, to lay out the plausible causes and how it would check each one. Compare its causal map to the one your best analyst carries in their head. Every relationship the agent missed or invented is one your domain model doesn't hold yet.",
           },
           good: {
             label: "Passing the bar",
             body:
-              "An explicit domain model of entities, relationships, and metric dependencies, grown from your objects, corrected by your experts as it's used, versioned, and wired in as the boundary of agent investigation rather than background reading.",
+              "You have an explicit domain model of entities, relationships, and metric dependencies. It grows from your objects, and your experts correct it as it's used. It is versioned. Agents treat it as the boundary of what they investigate.",
           },
         },
       ],
@@ -326,7 +326,7 @@ export const fieldGuide = {
       // TODO(operator, P2): layer intro seeded from the retired group headings and
       // layer copy — rewrite in your own words.
       intro:
-        "What runs as machinery rather than judgment, what the documented workflow actually is, who owns the call, and how you know any of it is working. These look like engineering choices, but they are human-auditable properties of your organization. An org can fail every one of them before a single agent is deployed.",
+        "What runs in a deterministic pipeline, and what is left to judgment? What is the documented workflow? Who owns the call? How do you know any of it is working? These look like engineering choices, but they are human-auditable properties of your organization. An org can fail every one of them before a single agent is deployed.",
       experiments: [
         {
           number: "4",
@@ -334,30 +334,30 @@ export const fieldGuide = {
           tagline:
             "Someone has decided what is not an AI task.",
           intro:
-            "Every real process has deterministic parts and judgment parts, and the most expensive mistake in agent deployment is paying a model to do unreliably what a pipeline does perfectly. Statistics and machinery should run before any agent is pulled in: detecting that a threshold was crossed or a number moved. Whether your organization has drawn this boundary anywhere, and written it down, is a fact about your org's auditability today, agents or no agents.",
+            "Every real process has deterministic parts and judgment parts. The deterministic parts belong in a deterministic pipeline: a fixed sequence of repeatable steps with known outcomes. It is ordinary code with no AI model in it. Checking whether a number crossed a threshold is one such step. Paying an AI model to do that work costs more and gives a less reliable answer. The deterministic pipeline should run first, and an agent should be pulled in only for what the pipeline flags. The line between the two is the deterministic boundary. Has your organization drawn it anywhere and written it down? The answer is a fact about your organization's auditability today, agents or no agents.",
           failurePattern: {
             label: "Failure pattern",
             body:
-              "An agent is deciding what counts as a signal. Sometimes it applies a method; sometimes it barely looks at the data. Sometimes it's a real signal; sometimes it's noise dressed as insight. Nobody can say which, because nobody decided which questions were ever the agent's to answer.",
+              "An agent is deciding what counts as a signal. On one run it applies a statistical method. On the next it barely looks at the data. Some of what it reports is a real change and some is noise, and nobody can tell the two apart afterward. It happens because no one decided which questions were the agent's to answer.",
           },
           procedure: {
             label: "The misallocation inventory",
             body:
-              "List every step your agents (or your agent plans) currently assign to model judgment. Mark each one: could a pipeline with a threshold do this? Every \"yes\" is a reliability hole you're paying token prices for. If nobody can produce the list, the boundary doesn't exist.",
+              "List every step your agents currently leave to an AI model's judgment. If you have no agents yet, list the steps your plans would leave to an AI model. For each step, ask whether a fixed rule or calculation in the deterministic pipeline could do it. Every \"yes\" is a step where you pay token prices for a less reliable result. If nobody can produce the list, the boundary doesn't exist.",
           },
           good: {
             label: "Passing the bar",
             body:
-              "A written boundary: detection, gating, and prioritization run as tested, versioned machinery; agents are invoked downstream of it, on a queue of things worth investigating. The boundary itself is an object you can argue with.",
+              "The boundary is written down, so people can review it and argue with it. A deterministic pipeline detects what changed and applies fixed rules to pick what is worth a look. It is tested and versioned like any other code. It hands agents a queue of items to investigate, and agents start from that queue.",
           },
         },
         {
           number: "5",
           name: "Workflows from observation",
           tagline:
-            "The documented workflow describes what the work actually is, not who used to do it.",
+            "The documented workflow describes the work as it actually runs.",
           intro:
-            "There's at least one person in your org whose undocumented knowledge is what keeps a process running, and that knowledge is real. But there's a trap in transcribing it directly. The workflow a human runs is shaped by human role boundaries. A pipeline that mimics those roles inherits their seams. Context dies in the handoff. The durable property to audit is whether your documented workflows were ever validated against observation. Did anyone watch the work being attempted by a capable person outside the group, or by an agent? Is the wiki org-chart folklore?",
+            "There's at least one person in your org whose undocumented knowledge is what keeps a process running, and that knowledge is real. But there's a trap in transcribing it directly. The workflow a human runs is shaped by human role boundaries. An agent workflow that mimics those roles inherits their seams. Context dies in the handoff. The durable property to audit is whether your documented workflows were ever validated against observation. Did anyone watch the work being attempted by a capable person outside the group, or by an agent? Is the wiki org-chart folklore?",
           failurePattern: {
             label: "Failure pattern",
             body:
@@ -366,58 +366,58 @@ export const fieldGuide = {
           procedure: {
             label: "The cold-start run",
             body:
-              "Give an agent a real (safe) instance of a documented workflow and only the documentation. Count the human rescues every time someone steps in with context that wasn't in the objects. More than zero rescues means the workflow is described, not executable. The rescue count is your metric: it trends, and it's hard to argue with.",
+              "Give an agent a real (safe) instance of a documented workflow and only the documentation. Count the human rescues. A rescue is any time someone steps in with context that wasn't in the objects. More than zero rescues means the workflow can't yet run from its documentation. The rescue count is your metric: it trends, and it's hard to argue with.",
           },
           good: {
             label: "Passing the bar",
             body:
-              "Workflows written as execution surfaces. Inputs are named. Outputs are specified. Edge cases are documented in advance. Stated boundaries make clear where the agent must stop and ask. Boundaries are derived from watching the work run. Every rescue folded back into the object that failed to prevent it.",
+              "Workflows are written as execution surfaces. Inputs are named. Outputs are specified. Edge cases are documented in advance. Stated boundaries make clear where the agent must stop and ask. Boundaries are derived from watching the work run. Every rescue is folded back into the object that failed to prevent it.",
           },
         },
         {
           number: "6",
           name: "A single owner of judgment",
           tagline:
-            "Sub-tasks return results. They never return reasoning.",
+            "Sub-tasks return results. They never return conclusions.",
           intro:
-            "The principle is older than agents: judgment needs a single accountable owner. Distribute a decision across a committee, with human or agent members, and every member can be locally right while the outcome is incoherent: correct cause identified, disconnected action recommended, an outlook that follows from neither. The current architectural expression of the principle is one agent that owns the reasoning end to end; it may delegate focused investigations to sub-agents and machinery, but delegations return results, never conclusions. In most orgs nobody owns judgment outright, but people do own decisions. Chart who decides what, and judgment becomes something an agent can locate.",
+            "The principle is older than agents: judgment needs a single accountable owner. Distribute a decision across a committee, with human or agent members, and every member can be locally right while the outcome is incoherent: correct cause identified, disconnected action recommended, an outlook that follows from neither. The current architectural expression of the principle is one agent owning the reasoning end to end. It may delegate focused investigations to sub-agents and deterministic tools, but delegations return results, never conclusions. In most orgs nobody owns judgment outright, but people do own decisions. Chart who decides what, and judgment becomes something an agent can locate.",
           failurePattern: {
             label: "Failure pattern",
             body:
-              "Each step in the chain is defensible and the whole is incoherent. The diagnosis names the real cause; the recommendation addresses a different one; the forecast assumes the recommendation worked. No single mind, whether human or agent, ever held the end-to-end picture, so nobody notices the seams. Coherence failures are the hardest kind to catch, because every component passes its own review.",
+              "Each step in the chain is defensible and the whole is incoherent. The diagnosis names the real cause, but the recommendation addresses a different one. Then the forecast assumes the recommendation worked. No single mind, whether human or agent, ever held the end-to-end picture, so nobody notices the seams. Coherence failures are the hardest kind to catch, because every component passes its own review.",
           },
           procedure: {
             label: "The coherence probe",
             body:
-              "Take a recent multi-step output from an agent pipeline, or from your human process. Read only the conclusion chain: does the recommended action actually address the identified cause? Does the projected outcome follow from the action? Then ask the sharper question: who owned this end to end? If the answer is a list of names, the answer is nobody.",
+              "Take a recent multi-step output from an agent workflow, or from your human process. Read only the conclusion chain: does the recommended action actually address the identified cause? Does the projected outcome follow from the action? Then ask the sharper question: who owned this end to end? If the answer is a list of names, the answer is nobody.",
           },
           good: {
             label: "Passing the bar",
             body:
-              "One named owner for each decision class, human and agent alike. In agent architecture: a single reasoning agent holding the full context, with sub-agents scoped to investigations whose results, not whose judgments, flow back. The delegation boundary is written down, like everything else in this guide.",
+              "Each decision class has one named owner, human and agent alike. In agent architecture, a single reasoning agent holds the full context, with sub-agents scoped to investigations. Only their results flow back. The delegation boundary is written down, like everything else in this guide.",
           },
         },
         {
           number: "7",
           name: "Evals & feedback",
           tagline:
-            "Every layer above feeds this one. This one points back at the layer that failed.",
+            "Every experiment above feeds this one. This one points back at the experiment that failed.",
           intro:
-            "Most teams discover their agent was wrong the way they discover a roof leak: from underneath, during a storm, in front of a customer. But notice what well-built agent systems already do at runtime: pull a hypothesis, test it against real data, mark it supported or contradicted, move on. That loop is why they work. This layer runs the same loop over the whole stack. The payoff of process order is that failures become addressable: a wrong tradeoff points at experiment 1, an invented relationship at 3, noise-chasing at 4, a rescue at 5, an incoherent chain at 6. Every failure becomes a graded case; the case points at the object that caused it; the eval set grows from your operations instead of someone's imagination.",
+            "Most teams discover their agent was wrong the way they discover a roof leak: from underneath, during a storm, in front of a customer. But notice what well-built agent systems already do at runtime: form a hypothesis, test it against real data, mark it supported or contradicted, move on. That loop is why they work. This layer runs the same loop over the whole stack. The payoff of process order is that failures become addressable: a wrong tradeoff points at experiment 1, an invented relationship at 3, noise-chasing at 4, a rescue at 5, an incoherent chain at 6. Every failure becomes a graded case. The case points at the object that caused it. The eval set grows out of your real operations.",
           failurePattern: {
             label: "Failure pattern",
             body:
-              "\"The agent seems better lately.\" With no baseline or metric, you have no way to distinguish improvement from luck. So the program can't defend its budget, and quietly dies. Meanwhile regressions are invisible: an agent that got worse at one edge case looks identical to one that didn't, until the edge case ships.",
+              "\"The agent seems better lately.\" With no baseline or metric, you have no way to distinguish improvement from luck. Meanwhile regressions are invisible: an agent that got worse at one edge case looks identical to one that didn't, until the edge case ships.",
           },
           procedure: {
             label: "The silent-failure probe",
             body:
-              "Take a real agent mistake from the last month and ask one question: how did you find out? If the answer is a customer, an escalation, or someone happening to notice, you don't have a feedback loop. You have an incident process. Then ask the harder version: how many like it are running right now that nobody has caught?",
+              "Take a real agent mistake from the last month and ask one question: how did you find out? If the answer is a customer, an escalation, or someone happening to notice, what you have is an incident process. Then ask the harder version: how many like it are running right now that nobody has caught?",
           },
           good: {
             label: "Passing the bar",
             body:
-              "A graded set of real cases with known-good answers: rescues from experiment 5, divergences from experiment 2, coherence failures from experiment 6. Rerun whenever the surfaces beneath them change. Someone owns the number. Report regularly. Track the direction of change. And with each failing case, trace to the specific layer and object that caused it. That traceability is the whole reason to structure the layers this way.",
+              "You have a graded set of real cases with known-good answers: rescues from experiment 5, divergences from experiment 2, coherence failures from experiment 6. Rerun the set whenever the surfaces beneath it change. Someone owns the number and reports which way it is moving. Each failing case traces to the specific layer and object that caused it. That traceability is the whole reason to structure the layers this way.",
           },
         },
       ],
@@ -433,11 +433,11 @@ export const fieldGuide = {
   movingTarget: {
     heading: "Aiming for a moving target",
     paragraphs: [
-      "Agent-readiness has no mature measurement standard. The benchmarks the field publishes measure model capability, not organizational legibility. No public benchmark tells you whether your company, specifically, can be read. The semantic-platform vendors are right about the problem and sell tooling for the last 20% of it. The other 80% has no product category: the ontology, the governed vocabulary, the reasoning carried into objects, the boundaries and ownership the middle layers describe. That is why it has no owner inside most org charts.",
+      "Agent-readiness has no mature measurement standard. The usual benchmarks measure what AI models can do. No public benchmark tells you whether your company, specifically, can be read. The semantic-platform vendors are right about the problem and sell tooling for part of it. Most of the work has no product category: the ontology, the governed vocabulary, the reasoning carried into objects, the boundaries and ownership the Operations layer describes. That is why it has no owner inside most org charts.",
       // TODO(operator, P3): optional strengthening citation on AI-program measurement
       // immaturity (verify current McKinsey State of AI ROI-measurement figures before
       // citing). Section ships fine without it.
-      "We don't claim a certification that doesn't exist. We conduct experiments like the ones above. We discuss our work. We deliver a rubric of measurable, auditable criteria.",
+      "We run experiments like the ones above and deliver a rubric of criteria you can measure and audit.",
     ],
   },
 
@@ -447,7 +447,7 @@ export const fieldGuide = {
   evidence: {
     heading: "You don't have to take our word for it",
     intro:
-      "People running agent programs at scale keep arriving at the same place: the model is not the constraint, the organization's legibility is.",
+      "People running agent programs at scale keep arriving at the same place: what limits them is how legible the organization is.",
     items: [
       {
         kind: "quote",
@@ -502,27 +502,27 @@ export const fieldGuide = {
 
   pullQuote: {
     quote:
-      "Agent-readiness is a vision-fidelity problem, not a documentation problem. Write more docs and agents keep guessing. Carry the vision into the objects, and agents stop needing to.",
+      "Agent-readiness is a vision-fidelity problem. Write more docs and agents keep guessing. Carry the vision into the objects, and agents stop needing to.",
     attribution: "The argument this guide rests on.",
   },
 
   offersSection: {
     heading: "How to work with us",
     intro:
-      "Each engagement starts from whichever layer the experiments say you're stuck in.",
+      "Each engagement starts at the layer where you're stuck.",
     cta: { label: cta.auditShortLabel, href: routes.contact },
   },
 
   bioBlock: {
     name: "Julee Burdekin",
     title: "founder of Allostasis",
-    body: "Thirty years making information mean the same thing everywhere: Adobe (content strategy, W3C steward), Planet Labs (Head of Developer Relations, Planet SDK for Python), Macromedia, RSA. Founder, Allostasis." as string | null,
+    body: "Thirty years carrying an organization's vision into its information: Adobe (content strategy, W3C steward), Planet Labs (Head of Developer Relations), Macromedia, RSA." as string | null,
   },
 
   closingCta: {
     heading: "If you've run the experiments, we're happy to look at the results with you.",
     body:
-      "A 30-minute conversation is usually enough to tell whether it's worth going further. Bring the result that surprised you.",
+      "A conversation is usually enough to tell whether it's worth going further. Bring the result that surprised you.",
     buttonLabel: cta.primaryLabel,
     href: routes.contact,
   },
@@ -532,9 +532,8 @@ export const fieldGuide = {
 export const about = {
   heading: "I find where a company's meaning breaks.",
   paragraphs: [
-    "I'm Julee Burdekin. I have spent my career across data-rich companies doing one thing: making their information mean the same thing everywhere, so the business can trust its own answers. Now their AI depends on the same thing.",
-    "At Adobe, I built multi-axis metadata so a customer could land on exactly the right API for their language and their tools. At Planet, I designed a naming convention that kept satellite imagery identifiable from the ground station all the way to the analyst's workbench, so the critical insights the founders knew were magical survived the trip. At Geospan, and elsewhere, the same work.",
-    "It is not a tooling purchase. It is not a cleanup project. It is recovering what your organization means, and making it legible to your AI. I am technical. I work in your real systems, from your CRM to your code. I bring in a small bench of senior specialists where the work calls for them. What starts as my experience is delivered as a team.",
+    "I'm Julee Burdekin. I have spent my career across data-rich companies doing one thing: manifesting the vision of top technologists. I make the magic clear for people who need their technology to do incredible things. From early encryption software that protected data in transit, to rich media tools for sharing stories, to geospatial data that reveal how close we all are, I helped steward that vision from founding ideas into the hands of researchers and makers. Now a company's AI depends on the same stewardship.",
+    "Making AI carry your vision takes more than buying the right tools. The work is recovering what your organization means and making it legible to your AI. I am technical. I work in your real systems, from your CMS to your code. I bring in a small bench of senior specialists where the work calls for them.",
     "The AI acts on what you give it. Whatever your data does not say clearly, the AI will say for you. Allostasis is the practice of keeping your meaning stable while everything around it changes.",
   ],
   links: [
@@ -548,7 +547,7 @@ export const about = {
 export const contact = {
   headline: "See where your systems disagree.",
   intro:
-    "Tell us about your AI project and where it is going wrong. Or let's connect just to chat about how you'd like to see your next project develop.",
+    "Tell us about your agentic project and where it is going wrong, or just reach out to discuss your ideas and concerns.",
   form: {
     fields: {
       name: { label: "Name", placeholder: "Your name", required: true },
